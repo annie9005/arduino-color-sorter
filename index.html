@@ -423,6 +423,10 @@ label.ck:hover .dot{animation:dotb .45s ease}
 .seat input:focus{border-bottom-color:var(--coral)}
 .seat-msg{font-size:14px;color:var(--muted);font-weight:600}
 .seat-msg.warn{color:#d9480f}
+.seat-ok{font:inherit;font-size:16px;font-weight:800;color:#fff;background:var(--coral);border:none;border-radius:999px;padding:7px 18px;cursor:pointer;box-shadow:0 3px 0 #e0623f;transition:transform .12s,box-shadow .12s}
+.seat-ok:hover{transform:translateY(-1px)}
+.seat-ok:active{transform:translateY(2px);box-shadow:0 1px 0 #e0623f}
+.seat-ok.done{background:#2f9e5b;box-shadow:0 3px 0 #23784a}
 </style>
 </head>
 <body>
@@ -502,7 +506,7 @@ label.ck:hover .dot{animation:dotb .45s ease}
 
 <h2 class="step" id="step2"><span class="num">02</span> 接線清單 <small>照著接，接好一條就勾一條</small></h2>
 <div class="card checklist-card">
-  <div class="seat" id="seatBox" hidden><span class="seat-t">✏️ 先填：</span><label>班級 <input id="cls" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="106" autocomplete="off"></label><label>座號 <input id="seat" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="05" autocomplete="off"></label><span id="seatMsg" class="seat-msg">填了班級和座號，老師才看得到你的進度喔！</span></div>
+  <div class="seat" id="seatBox" hidden><span class="seat-t">✏️ 先填：</span><label>班級 <input id="cls" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="106" autocomplete="off"></label><label>座號 <input id="seat" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="05" autocomplete="off"></label><button type="button" id="seatOk" class="seat-ok">確定</button><span id="seatMsg" class="seat-msg">填好班級和座號，按「確定」，老師才看得到你的進度喔！</span></div>
   <div class="cl-top"><div><div id="clMsg" class="cl-msg">0 <span class="of">/ 26 已完成</span></div></div><button class="btn sm" id="clReset">全部取消勾選</button></div>
   <div class="buddy" id="buddy"><svg viewBox="0 0 64 70" aria-hidden="true">
 <line x1="32" y1="10" x2="32" y2="2" stroke="#2b2833" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="4" r="4" fill="#ff6b6b"/>
@@ -1446,12 +1450,23 @@ if(LOG_URL){
   clsIn.addEventListener("input",function(){ var v=digits(clsIn.value,3); if(v!==clsIn.value) clsIn.value=v; });
   seatIn.addEventListener("input",function(){ var v=digits(seatIn.value,2); if(v!==seatIn.value) seatIn.value=v; });
   seatIn.addEventListener("change",function(){ seatIn.value=pad2(seatIn.value); });
-  [clsIn,seatIn].forEach(function(inp){ inp.addEventListener("change",function(){ var w=who();
+  /* 按「確定」才登記；改了班級或座號就要再按一次 */
+  var okBtn=document.getElementById("seatOk"), seatOkd=false;
+  function setOk(on){ seatOkd=on; okBtn.classList.toggle("done",on); okBtn.textContent=on?"✓ 已確定":"確定"; }
+  function seatConfirm(){ seatIn.value=pad2(seatIn.value); var w=who();
+    if(!w.cls||!w.seat){ seatMsg.textContent="⚠️ 班級和座號都要填喔！"; seatMsg.classList.add("warn"); (w.cls?seatIn:clsIn).focus(); setOk(false); return false; }
     try{ localStorage.setItem("cs-cls",w.cls); localStorage.setItem("cs-seat",w.seat); }catch(e){}
-    if(w.cls&&w.seat){ seatMsg.textContent="✅ 好的，"+w.cls+" 班 "+w.seat+" 號！之後每勾一條都會記錄。"; seatMsg.classList.remove("warn"); sendLog("","","填座號"); } }); });
+    seatMsg.textContent="✅ 好的，"+w.cls+" 班 "+w.seat+" 號！之後每勾一條都會記錄。"; seatMsg.classList.remove("warn");
+    if(!seatOkd) sendLog("","","填座號"); setOk(true); return true; }
+  okBtn.addEventListener("click",seatConfirm);
+  [clsIn,seatIn].forEach(function(inp){
+    inp.addEventListener("input",function(){ if(seatOkd){ setOk(false); seatMsg.textContent="改好了記得再按「確定」喔！"; seatMsg.classList.remove("warn"); } });
+    inp.addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); seatConfirm(); } }); });
+  if(clsIn.value&&seatIn.value){ setOk(true); seatMsg.textContent="✅ "+clsIn.value+" 班 "+seatIn.value+" 號，之後每勾一條都會記錄。"; }
   clCard.addEventListener("change",function(e){
     var b=e.target; if(!b.matches("label.ck input")) return;
     var w=who(); if(!w.cls||!w.seat){ seatMsg.textContent="⚠️ 還沒填班級和座號，這一條沒有記錄到喔！"; seatMsg.classList.add("warn"); (w.cls?seatIn:clsIn).focus(); return; }
+    if(!seatOkd) seatConfirm();   /* 填了但忘了按確定 → 自動幫他確定 */
     var g=b.closest(".cl-group").querySelector("h4"), gt=g?g.textContent.replace("在圖上只看這 3 條","").trim():"";
     sendLog(gt,b.closest("label").textContent.replace(/\s+/g," ").replace(/(麵包板|Arduino)(?=[0-9A-Z])/g,"$1 ").trim(),b.checked?"勾選":"取消");
   });
