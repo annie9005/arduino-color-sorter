@@ -315,26 +315,93 @@ label.ck input:checked{animation:pop .28s ease}
 label.ck{border-bottom:none;padding:4px 0;min-height:36px;font-size:16.5px}
 label.ck input{width:22px;height:22px;border-radius:7px}
 .cl-group.cl-new .cl-items{gap:0 36px}
+
+/* ===== 更可愛 ===== */
+body{background-color:var(--bg);background-image:radial-gradient(rgba(255,122,89,.09) 1.6px,transparent 1.8px);background-size:26px 26px}
+#step2 .num{color:var(--mint);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8'%3E%3Cpath d='M0 4q6-6 12 0t12 0' stroke='%238fd9b3' stroke-width='3' fill='none'/%3E%3C/svg%3E")}
+#step3 .num{color:var(--sky);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8'%3E%3Cpath d='M0 4q6-6 12 0t12 0' stroke='%23a9c0fa' stroke-width='3' fill='none'/%3E%3C/svg%3E")}
+.buddy{display:flex;align-items:center;gap:12px;margin-top:14px}
+.buddy svg{width:54px;flex:none;overflow:visible}
+.buddy .eyes-h{display:none} .buddy.happy .eyes-h{display:inline} .buddy.happy .eyes-o{display:none}
+.buddy.jump svg{animation:bjump .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bjump{40%{transform:translateY(-10px) rotate(-6deg)}}
+.bubble{position:relative;background:#fff;border:2px solid #f1dfcb;border-radius:18px;padding:8px 14px;font-size:15.5px;font-weight:700;color:var(--ink);box-shadow:0 3px 0 #f1dfcb}
+.bubble::before{content:"";position:absolute;left:-9px;top:50%;width:14px;height:14px;background:#fff;border-left:2px solid #f1dfcb;border-bottom:2px solid #f1dfcb;transform:translateY(-50%) rotate(45deg)}
+.bubble b{color:#16a3a8}
+.cl-grid .cl-group h4{padding-right:50px}
+.cl-group.all-done h4::after{font-size:11px;padding:3px 6px}
+.gi{display:inline-block;width:22px;height:22px;vertical-align:-4px;margin-right:7px}
+.gi svg{width:100%;height:100%;display:block}
+.cl-group h4:hover .gi{animation:wig .5s ease}
+@keyframes wig{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+.cl-group.cl-new{outline:2px dashed #9edcbb;outline-offset:-8px}
+label.ck input:checked{animation:pop .28s ease,ring .5s ease-out}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(34,160,107,.55)}100%{box-shadow:0 0 0 10px rgba(34,160,107,0)}}
+.btn:hover{transform:translateY(-1px)} .btn{transition:transform .12s,background .15s}
+.cute-foot{margin-top:56px;text-align:center;color:var(--muted);font-weight:700}
+.cute-foot svg{width:min(360px,90%);height:auto}
+.cute-foot .r1,.cute-foot .r2,.cute-foot .r3{animation:rollr 4s ease-in-out infinite}
+.cute-foot .r2{animation-delay:.4s} .cute-foot .r3{animation-delay:.8s}
+@keyframes rollr{0%,15%{transform:translateY(0)}30%{transform:translateY(-14px)}45%,100%{transform:translateY(0)}}
+.cute-foot p{margin:6px 0 0;font-size:15px}
+
+/* ===== 再更可愛 ===== */
+.blink,.blink2{animation:blink 4.5s infinite;transform-box:fill-box;transform-origin:center}
+.balls svg:nth-child(2) .blink{animation-delay:1.3s} .balls svg:nth-child(3) .blink{animation-delay:2.6s}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.buddy{cursor:pointer;user-select:none;flex-wrap:wrap}
+.buddy:hover svg{transform:rotate(-6deg)} .buddy svg{transition:transform .2s}
+.buddy.tipping .bubble{background:#fffbe6;border-color:#ffe08a;box-shadow:0 3px 0 #ffe08a}
+.buddy.tipping .bubble::before{background:#fffbe6;border-color:#ffe08a}
+@media (max-width:700px){.buddy .bubble{flex:1 1 0;min-width:0}.tap{flex-basis:100%;padding-left:66px}}
+.tap{font-size:12.5px;color:var(--muted);font-weight:600;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(-3px)}}
+.pstar{position:absolute;top:50%;transform:translate(-50%,-55%);font-size:15px;color:#e8dccb;z-index:1;transition:color .3s,transform .3s;pointer-events:none}
+.pstar.lit{color:#ffc53d;transform:translate(-50%,-55%) scale(1.35);text-shadow:0 0 6px rgba(255,197,61,.6)}
+.roll{z-index:2}
+.diagram-card{position:relative}
+.tape{position:absolute;top:-10px;width:86px;height:24px;border-radius:3px;opacity:.85;z-index:3;
+  background:repeating-linear-gradient(45deg,rgba(255,255,255,.35) 0 6px,transparent 6px 12px)}
+.tape.t1{left:28px;transform:rotate(-6deg);background-color:#ffb3a1}
+.tape.t2{right:28px;transform:rotate(5deg);background-color:#a7e3c4}
+header .spk{position:absolute;color:var(--coral);font-size:20px;animation:twinkle 2.4s ease-in-out infinite;pointer-events:none}
+header .s1{left:46%;top:22%} header .s2{left:58%;top:62%;color:#4c7ef3;font-size:14px;animation-delay:.8s} header .s3{left:40%;top:78%;color:#34c27a;font-size:16px;animation-delay:1.5s}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(20deg)}}
+@media (max-width:700px){header .spk{display:none}}
+.mini-star{position:fixed;z-index:99;font-size:14px;pointer-events:none;animation:mstar .75s ease-out forwards}
+@keyframes mstar{to{transform:translate(var(--dx),var(--dy)) scale(.4);opacity:0}}
+details.fold > summary::before{transition:transform .25s}
+details.fold[open] > summary::before{transform:rotate(180deg)}
 </style>
 </head>
 <body>
 <div class="wrap">
 
 <header>
+  <span class="spk s1">✦</span><span class="spk s2">✦</span><span class="spk s3">✧</span>
   <div class="eyebrow">Arduino Color Sorter</div>
   <h1>Arduino 自動色彩分檢機<br>完整接線對照</h1>
   <p>照著 01、02 往下做；需要查資料或遇到問題再看 03。</p>
   <div class="balls" aria-hidden="true" title="紅、綠、藍球各自回家">
-    <svg viewBox="0 0 48 84"><g class="bb" style="animation-delay:0s"><circle cx="24" cy="20" r="17" fill="#ff6b6b"/><circle cx="17" cy="12" r="4.5" fill="#fff" opacity=".6"/><circle cx="18" cy="21" r="2.2" fill="#2b2833"/><circle cx="30" cy="21" r="2.2" fill="#2b2833"/><circle cx="13" cy="26" r="3" fill="#ff8fa3" opacity=".55"/><circle cx="35" cy="26" r="3" fill="#ff8fa3" opacity=".55"/><path d="M20 26q4 4 8 0" stroke="#2b2833" stroke-width="2.2" fill="none" stroke-linecap="round"/></g><path d="M6 54h36l-5 26H11z" fill="#ff6b6b"/><rect x="3" y="50" width="42" height="7" rx="3.5" fill="#e04f4f"/></svg>
-    <svg viewBox="0 0 48 84"><g class="bb" style="animation-delay:.25s"><circle cx="24" cy="20" r="17" fill="#34c27a"/><circle cx="17" cy="12" r="4.5" fill="#fff" opacity=".6"/><circle cx="18" cy="21" r="2.2" fill="#2b2833"/><circle cx="30" cy="21" r="2.2" fill="#2b2833"/><circle cx="13" cy="26" r="3" fill="#ff8fa3" opacity=".55"/><circle cx="35" cy="26" r="3" fill="#ff8fa3" opacity=".55"/><path d="M20 26q4 4 8 0" stroke="#2b2833" stroke-width="2.2" fill="none" stroke-linecap="round"/></g><path d="M6 54h36l-5 26H11z" fill="#34c27a"/><rect x="3" y="50" width="42" height="7" rx="3.5" fill="#24a363"/></svg>
-    <svg viewBox="0 0 48 84"><g class="bb" style="animation-delay:.5s"><circle cx="24" cy="20" r="17" fill="#4c7ef3"/><circle cx="17" cy="12" r="4.5" fill="#fff" opacity=".6"/><circle cx="18" cy="21" r="2.2" fill="#2b2833"/><circle cx="30" cy="21" r="2.2" fill="#2b2833"/><circle cx="13" cy="26" r="3" fill="#ff8fa3" opacity=".55"/><circle cx="35" cy="26" r="3" fill="#ff8fa3" opacity=".55"/><path d="M20 26q4 4 8 0" stroke="#2b2833" stroke-width="2.2" fill="none" stroke-linecap="round"/></g><path d="M6 54h36l-5 26H11z" fill="#4c7ef3"/><rect x="3" y="50" width="42" height="7" rx="3.5" fill="#3866d8"/></svg>
+    <svg viewBox="0 0 48 84"><g class="bb" style="animation-delay:0s"><circle cx="24" cy="20" r="17" fill="#ff6b6b"/><circle cx="17" cy="12" r="4.5" fill="#fff" opacity=".6"/><g class="blink"><circle cx="18" cy="21" r="2.2" fill="#2b2833"/><circle cx="30" cy="21" r="2.2" fill="#2b2833"/></g><circle cx="13" cy="26" r="3" fill="#ff8fa3" opacity=".55"/><circle cx="35" cy="26" r="3" fill="#ff8fa3" opacity=".55"/><path d="M20 26q4 4 8 0" stroke="#2b2833" stroke-width="2.2" fill="none" stroke-linecap="round"/></g><path d="M6 54h36l-5 26H11z" fill="#ff6b6b"/><rect x="3" y="50" width="42" height="7" rx="3.5" fill="#e04f4f"/></svg>
+    <svg viewBox="0 0 48 84"><g class="bb" style="animation-delay:.25s"><circle cx="24" cy="20" r="17" fill="#34c27a"/><circle cx="17" cy="12" r="4.5" fill="#fff" opacity=".6"/><g class="blink"><circle cx="18" cy="21" r="2.2" fill="#2b2833"/><circle cx="30" cy="21" r="2.2" fill="#2b2833"/></g><circle cx="13" cy="26" r="3" fill="#ff8fa3" opacity=".55"/><circle cx="35" cy="26" r="3" fill="#ff8fa3" opacity=".55"/><path d="M20 26q4 4 8 0" stroke="#2b2833" stroke-width="2.2" fill="none" stroke-linecap="round"/></g><path d="M6 54h36l-5 26H11z" fill="#34c27a"/><rect x="3" y="50" width="42" height="7" rx="3.5" fill="#24a363"/></svg>
+    <svg viewBox="0 0 48 84"><g class="bb" style="animation-delay:.5s"><circle cx="24" cy="20" r="17" fill="#4c7ef3"/><circle cx="17" cy="12" r="4.5" fill="#fff" opacity=".6"/><g class="blink"><circle cx="18" cy="21" r="2.2" fill="#2b2833"/><circle cx="30" cy="21" r="2.2" fill="#2b2833"/></g><circle cx="13" cy="26" r="3" fill="#ff8fa3" opacity=".55"/><circle cx="35" cy="26" r="3" fill="#ff8fa3" opacity=".55"/><path d="M20 26q4 4 8 0" stroke="#2b2833" stroke-width="2.2" fill="none" stroke-linecap="round"/></g><path d="M6 54h36l-5 26H11z" fill="#4c7ef3"/><rect x="3" y="50" width="42" height="7" rx="3.5" fill="#3866d8"/></svg>
   </div>
 </header>
 
 <h2 class="step" id="step1"><span class="num">01</span> 接線清單 <small>照著接，接好一條就勾一條</small></h2>
 <div class="card checklist-card">
-  <div class="cl-top"><div><div id="clMsg" class="cl-msg">0 <span class="of">/ 26 已完成</span></div><div id="clCheer" class="cheer">開始吧！一條一條來 💪</div></div><button class="btn sm" id="clReset">全部取消勾選</button></div>
-  <div class="prog-wrap"><div class="progress"><div id="clProg"></div></div><svg id="clBall" class="roll" viewBox="0 0 40 40"><g><circle cx="20" cy="20" r="18" fill="#ff7a59"/><circle cx="13" cy="12" r="4" fill="#fff" opacity=".6"/><circle cx="15" cy="21" r="2" fill="#2b2833"/><circle cx="25" cy="21" r="2" fill="#2b2833"/><path d="M16 26q4 3 8 0" stroke="#2b2833" stroke-width="2" fill="none" stroke-linecap="round"/></g></svg><span class="goal">🏁</span></div>
+  <div class="cl-top"><div><div id="clMsg" class="cl-msg">0 <span class="of">/ 26 已完成</span></div></div><button class="btn sm" id="clReset">全部取消勾選</button></div>
+  <div class="buddy" id="buddy"><svg viewBox="0 0 64 70" aria-hidden="true">
+<line x1="32" y1="10" x2="32" y2="2" stroke="#2b2833" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="4" r="4" fill="#ff6b6b"/>
+<rect x="6" y="10" width="52" height="44" rx="14" fill="#16a3a8"/><rect x="10" y="14" width="44" height="36" rx="11" fill="#1fb8bd"/>
+<g class="eyes-o blink2"><circle cx="23" cy="30" r="5.5" fill="#fff"/><circle cx="41" cy="30" r="5.5" fill="#fff"/><circle cx="24" cy="31" r="3" fill="#2b2833"/><circle cx="42" cy="31" r="3" fill="#2b2833"/></g>
+<g class="eyes-h" fill="none" stroke="#2b2833" stroke-width="3" stroke-linecap="round"><path d="M18 32q5-7 10 0"/><path d="M36 32q5-7 10 0"/></g>
+<circle cx="15" cy="39" r="3.5" fill="#ff8fa3" opacity=".7"/><circle cx="49" cy="39" r="3.5" fill="#ff8fa3" opacity=".7"/>
+<path d="M27 40q5 5 10 0" stroke="#2b2833" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<g fill="#c9a227"><rect x="16" y="54" width="4" height="9" rx="1.5"/><rect x="26" y="54" width="4" height="9" rx="1.5"/><rect x="34" y="54" width="4" height="9" rx="1.5"/><rect x="44" y="54" width="4" height="9" rx="1.5"/></g>
+</svg><div class="bubble" title="點小 U 看小提醒"><b>小 U：</b><span id="clCheer">開始吧！一條一條來 💪</span></div><span class="tap">點我看小提醒 👆</span></div>
+  <div class="prog-wrap"><div class="progress"><div id="clProg"></div></div><svg id="clBall" class="roll" viewBox="0 0 40 40"><g><circle cx="20" cy="20" r="18" fill="#ff7a59"/><circle cx="13" cy="12" r="4" fill="#fff" opacity=".6"/><circle cx="15" cy="21" r="2" fill="#2b2833"/><circle cx="25" cy="21" r="2" fill="#2b2833"/><path d="M16 26q4 3 8 0" stroke="#2b2833" stroke-width="2" fill="none" stroke-linecap="round"/></g></svg><span class="pstar" style="left:25%">★</span><span class="pstar" style="left:50%">★</span><span class="pstar" style="left:75%">★</span><span class="goal">🏁</span></div>
   <div class="cl-key">「麵包板 27d」＝ 插在麵包板第 27 排、d 欄的孔；「Arduino D2」＝ 插在 Arduino 板子上的 D2 腳位。</div>
   <div id="clNew"></div>
   <div class="cl-sub">上一堂已經接好的線（確認一下有沒有鬆掉）</div>
@@ -357,7 +424,7 @@ label.ck input{width:22px;height:22px;border-radius:7px}
 </div>
 
 <div class="main">
-  <div class="card diagram-card">
+  <div class="card diagram-card"><span class="tape t1"></span><span class="tape t2"></span>
     <div class="zoombar">
       <button class="btn sm" data-zoom="-1" aria-label="縮小">－</button>
       <button class="btn sm" data-zoom="1" aria-label="放大">＋</button>
@@ -542,6 +609,14 @@ label.ck input{width:22px;height:22px;border-radius:7px}
 </section>
 </details>
 
+<footer class="cute-foot" aria-hidden="true">
+  <svg viewBox="0 0 360 90"><path d="M10 70H350" stroke="#e9dccb" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"/>
+  <g class="r1"><circle cx="60" cy="52" r="14" fill="#ff6b6b"/><circle cx="55" cy="50" r="1.8" fill="#2b2833"/><circle cx="65" cy="50" r="1.8" fill="#2b2833"/><path d="M56 56q4 3 8 0" stroke="#2b2833" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>
+  <g class="r2"><circle cx="120" cy="52" r="14" fill="#34c27a"/><circle cx="115" cy="50" r="1.8" fill="#2b2833"/><circle cx="125" cy="50" r="1.8" fill="#2b2833"/><path d="M116 56q4 3 8 0" stroke="#2b2833" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>
+  <g class="r3"><circle cx="180" cy="52" r="14" fill="#4c7ef3"/><circle cx="175" cy="50" r="1.8" fill="#2b2833"/><circle cx="185" cy="50" r="1.8" fill="#2b2833"/><path d="M176 56q4 3 8 0" stroke="#2b2833" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>
+  <path d="M232 40h26l-4 30h-18z" fill="#ff6b6b"/><path d="M270 40h26l-4 30h-18z" fill="#34c27a"/><path d="M308 40h26l-4 30h-18z" fill="#4c7ef3"/></svg>
+  <p>接好線，就讓球球們回家吧！</p>
+</footer>
 
 </div>
 
@@ -1212,7 +1287,16 @@ var CL_OLD=[
 function tgHtml(to){ var bb=/^\d+[a-j]/.test(to); return '<span class="tg '+(bb?'bb':'ar')+'">'+(bb?'麵包板':'Arduino')+'</span><b>'+esc(to)+'</b>'; }
 function ckHtml(it){ return '<label class="ck"><input type="checkbox"><span class="dot" style="background:'+it.c+'"></span><span>'+esc(it.n)+' → '+tgHtml(it.to)+'</span></label>'; }
 document.getElementById("clNew").innerHTML='<div class="cl-group cl-new"><span class="sticker">NEW ✦ 今天</span><h4>'+CL_NEW.t.replace("🆕 ","")+'<button class="btn sm new" id="clShowNew">在圖上只看這 3 條</button></h4><div class="cl-items">'+CL_NEW.items.map(ckHtml).join("")+'</div></div>';
-document.getElementById("clOld").innerHTML=CL_OLD.map(function(g){ return '<div class="cl-group"><h4>'+g.t+'</h4>'+g.items.map(ckHtml).join("")+'</div>'; }).join("");
+var CL_ICON={
+ "TCS":'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="#3b5bdb"/><circle cx="12" cy="12" r="4.5" fill="#fff"/><circle cx="12" cy="12" r="2.2" fill="#ffd43b"/></svg>',
+ "SV":'<svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="4" fill="#4c7ef3"/><circle cx="8" cy="12.5" r="4" fill="#fff"/><rect x="6.8" y="3" width="2.4" height="7" rx="1.2" fill="#fff" stroke="#4c7ef3"/></svg>',
+ "PW":'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffc53d"/><path d="M13 4l-6 9h4.5l-1.5 7 6-9h-4.5z" fill="#fff"/></svg>',
+ "LED":function(c){ return '<svg viewBox="0 0 24 24"><path d="M6 11a6 6 0 0 1 12 0v6H6z" fill="'+c+'"/><rect x="5" y="16" width="14" height="3" rx="1.5" fill="'+c+'" opacity=".7"/><rect x="8.5" y="19" width="2" height="4" fill="#999"/><rect x="13.5" y="19" width="2" height="3" fill="#999"/><ellipse cx="9.5" cy="9.5" rx="1.6" ry="2.4" fill="#fff" opacity=".7"/></svg>'; },
+ "RS":'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#e8c99b"/><path d="M4 12h3l1.5-3 2 6 2-6 2 6 1.5-3h4" stroke="#7a5230" stroke-width="1.8" fill="none" stroke-linejoin="round"/></svg>'
+};
+function grpIcon(tt){ if(/TCS/.test(tt)) return CL_ICON.TCS; if(/伺服/.test(tt)) return CL_ICON.SV; if(/電源/.test(tt)) return CL_ICON.PW;
+  if(/紅 LED/.test(tt)) return CL_ICON.LED("#ff5a5a"); if(/綠 LED/.test(tt)) return CL_ICON.LED("#34c27a"); if(/黃 LED/.test(tt)) return CL_ICON.LED("#ffc53d"); return CL_ICON.RS; }
+document.getElementById("clOld").innerHTML=CL_OLD.map(function(g){ return '<div class="cl-group"><h4><span class="gi">'+grpIcon(g.t)+'</span>'+g.t+'</h4>'+g.items.map(ckHtml).join("")+'</div>'; }).join("");
 var CL_TOTAL=CL_NEW.items.length+CL_OLD.reduce(function(s,g){ return s+g.items.length; },0);
 var clCard=document.querySelector(".checklist-card");
 function updCL(){
@@ -1224,12 +1308,28 @@ function updCL(){
   document.getElementById("clMsg").innerHTML = n===CL_TOTAL ? "全部接好了！" : n+' <span class="of">/ '+CL_TOTAL+' 已完成</span>';
   document.getElementById("clCheer").textContent = n===0 ? "開始吧！一條一條來 💪" : n===CL_TOTAL ? "太強了！可以開始測試分球囉 🎉" :
     n>=CL_TOTAL-3 ? "最後幾條，快到終點了！" : n>=CL_TOTAL/2 ? "超過一半了，繼續加油！" : "很好，繼續下一條！";
+  document.querySelectorAll(".pstar").forEach(function(s){ s.classList.toggle("lit",pct>=parseFloat(s.style.left)); });
+  var bd=document.getElementById("buddy"); bd.classList.toggle("happy",n===CL_TOTAL||n>=CL_TOTAL/2);
+  if(lastN>=0 && n!==lastN){ bd.classList.remove("jump"); void bd.offsetWidth; bd.classList.add("jump"); }
   clCard.querySelectorAll(".cl-group").forEach(function(g){ var bx=g.querySelectorAll("input"), all=bx.length>0;
-    bx.forEach(function(b){ if(!b.checked) all=false; }); g.classList.toggle("all-done",all); });
+    bx.forEach(function(b){ if(!b.checked) all=false; });
+    if(all && !g.classList.contains("all-done") && lastN>=0) burst(g.querySelector("h4"));
+    g.classList.toggle("all-done",all); });
   if(n===CL_TOTAL && lastN<CL_TOTAL && lastN>=0) confetti();
   lastN=n;
 }
 var lastN=-1;
+function burst(el){ var r=el.getBoundingClientRect(), cols=["#ff6b6b","#34c27a","#4c7ef3","#ffc53d"];
+  for(var i=0;i<10;i++){ var s=document.createElement("span"); s.className="mini-star"; s.textContent="★";
+    s.style.left=(r.right-30)+"px"; s.style.top=(r.top+r.height/2)+"px"; s.style.color=cols[i%4];
+    var a=Math.PI*2*i/10; s.style.setProperty("--dx",Math.cos(a)*48+"px"); s.style.setProperty("--dy",Math.sin(a)*48+"px");
+    document.body.appendChild(s); setTimeout(function(e){return function(){e.remove();};}(s),800); } }
+var TIPS=["LED 長腳是正極（＋），短腳是負極（－）喔！","麵包板中間有一條溝槽，左右兩邊不相通！","插線、拔線之前，先把 USB 拔掉比較安全～",
+  "伺服馬達：棕線 GND、紅線 5V、黃／橘線是控制線。","黃色 LED 代表「藍色球」喔！","最後數一數：麵包板上應該剛好 12 條跳線。"], tipI=0, tipT=null;
+document.getElementById("buddy").addEventListener("click",function(){
+  var c=document.getElementById("clCheer"), bd=this; c.textContent="💡 "+TIPS[tipI%TIPS.length]; tipI++;
+  bd.classList.add("tipping"); bd.classList.remove("jump"); void bd.offsetWidth; bd.classList.add("jump");
+  clearTimeout(tipT); tipT=setTimeout(function(){ bd.classList.remove("tipping"); updCL(); },5000); });
 function confetti(){
   var cols=["#ff6b6b","#34c27a","#4c7ef3","#ffc53d","#ff7a59"];
   for(var i=0;i<90;i++){ var c=document.createElement("div"); c.className="confetti";
