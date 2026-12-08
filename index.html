@@ -189,30 +189,133 @@ footer{margin-top:24px;text-align:center;color:var(--muted);font-size:14px}
 #svg [data-comp]{cursor:pointer}
 #svg .sel-ring{fill:none;stroke:#2563eb;stroke-width:4;animation:pulse 1.1s ease-in-out infinite}
 @keyframes pulse{50%{stroke-opacity:.25}}
+
+/* ===== 設計樣式：暖白底、留白分組、少框、一點點可愛 ===== */
+:root{--bg:#fffaf3;--paper:#ffffff;--ink:#2b2833;--muted:#857d8c;--line:#efe5d8;
+  --coral:#ff7a59;--coral-soft:#ffe9e1;--mint:#22a06b;--mint-soft:#e3f6ec;--sky:#4c7ef3;--sky-soft:#e8efff;
+  --round:"Arial Rounded MT Bold","Varela Round","Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}
+body{background:var(--bg);color:var(--ink)}
+.wrap{max-width:1500px;padding:0 clamp(16px,4vw,56px) 72px}
+
+/* header：柔和光暈 + 背景錨點字 + 三顆色球 */
+header{position:relative;overflow:hidden;display:block;margin:0 calc(-1*clamp(16px,4vw,56px)) 8px;
+  padding:clamp(28px,5vw,56px) clamp(16px,4vw,56px) clamp(24px,4vw,40px);
+  isolation:isolate}
+header::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(circle 300px at 86% 30%,rgba(255,122,89,.20),rgba(255,122,89,0)),
+             radial-gradient(circle 240px at 70% 85%,rgba(34,160,107,.13),rgba(34,160,107,0)),
+             radial-gradient(circle 220px at 98% 85%,rgba(76,126,243,.14),rgba(76,126,243,0));
+  -webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+header::after{content:"SORT";position:absolute;right:-10px;bottom:-40px;font:900 clamp(120px,18vw,260px)/1 var(--round);
+  color:var(--ink);opacity:.045;letter-spacing:-4px;pointer-events:none}
+.eyebrow{font:700 13px/1 var(--round);letter-spacing:3px;color:var(--coral);text-transform:uppercase;margin-bottom:12px}
+header h1{font-size:clamp(26px,3.4vw,44px);line-height:1.2;letter-spacing:.5px;max-width:15em}
+header p{font-size:16px;margin-top:10px;color:var(--muted)}
+.balls{position:absolute;right:clamp(16px,6vw,110px);top:50%;transform:translateY(-50%);display:flex;gap:10px;z-index:1}
+.balls svg{width:clamp(34px,4.2vw,54px);height:auto;animation:bob 2.6s ease-in-out infinite}
+.balls svg:nth-child(2){animation-delay:.3s} .balls svg:nth-child(3){animation-delay:.6s}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@media (max-width:700px){.balls{position:static;transform:none;margin-top:16px}}
+
+/* 段落標題：大號序號 */
+.step{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:56px 0 18px;font-size:clamp(22px,2.4vw,30px);letter-spacing:.5px}
+.step .num{all:unset;font:900 clamp(34px,3.6vw,48px)/1 var(--round);color:var(--coral);letter-spacing:-1px}
+.step small{font-size:15px;color:var(--muted);font-weight:500}
+
+/* 按鈕：圓潤膠囊 */
+.btn,.toggle,details.settings summary,.lookup button{border:1.5px solid var(--line);border-radius:999px;background:var(--paper);box-shadow:0 1px 0 rgba(43,40,51,.04)}
+.btn:hover,.lookup button:hover{border-color:#d9cbb8;background:#fffdf9}
+.btn.active,.lookup button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.new,.btn.s2{border-color:#bfe8d2;color:var(--mint)} .btn.s2.active,.btn.new.active{background:var(--mint);border-color:var(--mint);color:#fff}
+.btn.s1{border-color:#cdd9fb;color:var(--sky)} .btn.s1.active{background:var(--sky);border-color:var(--sky);color:#fff}
+.btn.sm{min-height:36px;padding:4px 14px}
+
+/* 接線清單：不加外框，靠留白與細線分組 */
+.card.checklist-card{background:none;border:none;box-shadow:none;padding:0;border-radius:0}
+.cl-top{align-items:flex-end}
+.cl-msg{font:900 clamp(30px,3vw,40px)/1 var(--round);color:var(--ink)}
+.cl-msg .of{font-size:.55em;color:var(--muted)}
+.progress{height:10px;border-radius:99px;background:#f1e8dc;margin-top:14px}
+.progress > div{background:linear-gradient(90deg,#ffb199,var(--coral));border-radius:99px}
+.cl-key{font-size:14px;color:var(--muted);margin:12px 0 0}
+.cl-group.cl-new{position:relative;border:none;border-radius:20px;background:var(--mint-soft);padding:22px 24px 16px;margin:32px 0 8px}
+.cl-group.cl-new h4{font-size:19px;color:#13764c;border:none;padding:0;margin:0 0 6px;gap:10px 14px}
+.cl-new .cl-items{gap:2px 40px}
+.cl-new label.ck{border-bottom:none}
+.sticker{position:absolute;top:-14px;left:18px;transform:rotate(-4deg);background:var(--coral);color:#fff;font:800 13px/1 var(--round);
+  letter-spacing:1px;padding:7px 12px;border-radius:999px;box-shadow:0 3px 0 #e2603f}
+.cl-sub{margin:48px 0 4px;font:700 13px/1.4 var(--round);letter-spacing:2px;color:var(--muted)}
+.cl-grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px 48px}
+.cl-group{border:none;border-radius:0;padding:0;background:none}
+.cl-group h4{font-size:16px;margin:0;padding:22px 0 8px;border-bottom:2px solid var(--ink)}
+.cl-final{margin-top:44px;padding:20px 0 0;border:none;border-top:2px dashed var(--line);background:none;border-radius:0}
+.cl-final .count-big{font:900 30px/1 var(--round);color:var(--coral)}
+label.ck{border-bottom:1px solid var(--line);padding:9px 0;gap:10px}
+label.ck input{appearance:none;-webkit-appearance:none;width:24px;height:24px;border:2px solid #d9cbb8;border-radius:8px;background:#fff;
+  display:grid;place-content:center;cursor:pointer;transition:all .15s;margin:0}
+label.ck input::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px) scale(0);transition:transform .15s}
+label.ck input:checked{background:var(--mint);border-color:var(--mint)}
+label.ck input:checked::after{transform:rotate(45deg) translate(-1px,-1px) scale(1)}
+label.ck.done{color:#b8afb9}
+.tg{background:none !important;border:none !important;padding:0;margin-right:3px;font-size:13px;font-weight:500;color:var(--muted) !important;vertical-align:1px}
+.dot{width:12px;height:12px;border:none;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
+
+/* 接線圖：唯一的白色大卡 */
+.card{border:none;border-radius:20px;box-shadow:0 1px 2px rgba(43,40,51,.05),0 12px 32px rgba(120,90,60,.08)}
+.diagram-scroll{border-radius:12px}
+.side{background:none;box-shadow:none;border-left:2px solid var(--line);border-radius:0;padding:4px 0 4px 22px}
+@media (max-width:1200px){.side{border-left:none;border-top:2px solid var(--line);padding:20px 0 0}}
+#info li{border-bottom:1px solid var(--line)}
+
+/* 03：摺疊列，不加框 */
+details.fold{background:none;border:none;box-shadow:none;border-radius:0;border-top:2px solid var(--line);padding:0;margin:0}
+details.fold:last-of-type{border-bottom:2px solid var(--line)}
+details.fold > summary{list-style:none;display:flex;align-items:center;gap:14px;padding:22px 4px;font-size:19px}
+details.fold > summary::-webkit-details-marker{display:none}
+details.fold > summary::before{content:"+";flex:none;width:32px;height:32px;border-radius:50%;background:var(--coral-soft);color:var(--coral);
+  font:900 22px/32px var(--round);text-align:center;transition:transform .2s}
+details.fold[open] > summary::before{content:"−"}
+details.teacher > summary span{display:inline;margin-left:4px}
+details.fold > summary > span{font-size:14px;color:var(--muted);font-weight:500}
+details.fold > section,details.fold > div{padding-bottom:24px}
+
+/* 其他細節 */
+.callout{border-radius:14px;border:none !important;padding:12px 14px}
+.callout.green{background:var(--mint-soft)} .callout.warn{background:#fff1e6} .callout.blue{background:var(--sky-soft)}
+.detail{border-radius:14px;border:1.5px dashed #e3d6c4;background:#fffdf9}
+.verify{border-radius:12px;border:none}
+.verify.pass{background:var(--mint-soft)} .verify.fail{background:#ffe6e6}
+.newtag{border-radius:999px;border:none;background:var(--mint-soft);color:var(--mint);padding:1px 8px}
+th{background:#fbf5ec}
+section > h2{font-size:20px}
 </style>
 </head>
 <body>
 <div class="wrap">
 
 <header>
-  <div>
-    <h1>🎨 Arduino 自動色彩分檢機｜完整接線對照</h1>
-    <p>照著 ① ② 往下做；需要查資料或遇到問題再看 ③。</p>
+  <div class="eyebrow">Arduino Color Sorter</div>
+  <h1>Arduino 自動色彩分檢機<br>完整接線對照</h1>
+  <p>照著 01、02 往下做；需要查資料或遇到問題再看 03。</p>
+  <div class="balls" aria-hidden="true">
+    <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#ff6b6b"/><circle cx="13" cy="12" r="4" fill="#fff" opacity=".55"/><circle cx="15" cy="21" r="2" fill="#2b2833"/><circle cx="25" cy="21" r="2" fill="#2b2833"/><path d="M16 26q4 3 8 0" stroke="#2b2833" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+    <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#34c27a"/><circle cx="13" cy="12" r="4" fill="#fff" opacity=".55"/><circle cx="15" cy="21" r="2" fill="#2b2833"/><circle cx="25" cy="21" r="2" fill="#2b2833"/><path d="M16 26q4 3 8 0" stroke="#2b2833" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+    <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#4c7ef3"/><circle cx="13" cy="12" r="4" fill="#fff" opacity=".55"/><circle cx="15" cy="21" r="2" fill="#2b2833"/><circle cx="25" cy="21" r="2" fill="#2b2833"/><path d="M16 26q4 3 8 0" stroke="#2b2833" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
   </div>
 </header>
 
-<h2 class="step" id="step1"><span class="num">①</span> 接線清單 <small>照著接，接好一條就勾一條</small></h2>
+<h2 class="step" id="step1"><span class="num">01</span> 接線清單 <small>照著接，接好一條就勾一條</small></h2>
 <div class="card checklist-card">
-  <div class="cl-top"><div id="clMsg" class="cl-msg">已完成 0 / 26</div><button class="btn sm" id="clReset">全部取消勾選</button></div>
+  <div class="cl-top"><div id="clMsg" class="cl-msg">0 <span class="of">/ 26 已完成</span></div><button class="btn sm" id="clReset">全部取消勾選</button></div>
   <div class="progress"><div id="clProg"></div></div>
-  <div class="cl-key"><span class="tg bb">麵包板</span>插在麵包板的孔（例如 27d ＝ 第 27 排、d 欄）　<span class="tg ar">Arduino</span>插在 Arduino 板子上的腳位</div>
+  <div class="cl-key">「麵包板 27d」＝ 插在麵包板第 27 排、d 欄的孔；「Arduino D2」＝ 插在 Arduino 板子上的 D2 腳位。</div>
   <div id="clNew"></div>
   <div class="cl-sub">上一堂已經接好的線（確認一下有沒有鬆掉）</div>
   <div class="cl-grid" id="clOld"></div>
-  <div class="cl-final">✅ <b>最後數一數：</b>麵包板上的跳線應該剛好 <span class="count-big" id="countTotal">12 條</span><small>（上一堂 10 條 ＋ 今天 2 條：27c、21c；LED 的腳和電阻不算）</small><br>多了或少了，回去對照上面的清單。</div>
+  <div class="cl-final"><b>最後數一數：</b>麵包板上的跳線應該剛好 <span class="count-big" id="countTotal">12 條</span><small>（上一堂 10 條 ＋ 今天 2 條：27c、21c；LED 的腳和電阻不算）</small><br>多了或少了，回去對照上面的清單。</div>
 </div>
 
-<h2 class="step" id="step2"><span class="num">②</span> 看接線圖 <small>點按鈕只看某個元件；點圖上的腳位或孔位看用途</small></h2>
+<h2 class="step" id="step2"><span class="num">02</span> 看接線圖 <small>點按鈕只看某個元件；點圖上的腳位或孔位看用途</small></h2>
 <div class="toolbar" id="filters">
   <button class="btn active" data-f="all">全部接線</button>
   <button class="btn" data-f="tcs">TCS3200</button>
@@ -221,7 +324,7 @@ footer{margin-top:24px;text-align:center;color:var(--muted);font-size:14px}
   <button class="btn" data-f="led">LED</button>
   <button class="btn" data-f="power">共用 5V／GND</button>
   <span class="sep"></span>
-  <details class="settings"><summary>⚙️ 顯示設定</summary><div>
+  <details class="settings"><summary>顯示設定</summary><div>
   <label class="toggle"><input type="checkbox" id="tgConn" checked>顯示連通規則</label>
   <label class="toggle"><input type="checkbox" id="tgLbl" checked>顯示孔位標籤</label></div></details>
 </div>
@@ -240,7 +343,7 @@ footer{margin-top:24px;text-align:center;color:var(--muted);font-size:14px}
 
   <aside class="card side">
     <div id="info"></div>
-    <details class="legend-d"><summary>🎨 圖例：顏色代表什麼</summary><div class="legend">
+    <details class="legend-d"><summary>圖例：顏色代表什麼</summary><div class="legend">
       <h4>麵包板顏色帶（同一條色帶 = 相通）</h4>
       <div class="row"><span class="sw" style="background:#ffcdd2"></span>第 27 排 a～e：共用 5V</div>
       <div class="row"><span class="sw" style="background:#cfd8dc"></span>第 21 排 a～e：共用 GND</div>
@@ -256,11 +359,11 @@ footer{margin-top:24px;text-align:center;color:var(--muted);font-size:14px}
   </aside>
 </div>
 
-<h2 class="step" id="step3"><span class="num">③</span> 需要時再打開 <small>點一下標題就會展開</small></h2>
+<h2 class="step" id="step3"><span class="num">03</span> 需要時再打開 <small>點一下標題就會展開</small></h2>
 <details class="fold teacher" id="teacher">
-<summary>📋 完整資料：查腳位、查孔位、完整接線表<span>線數明細・連通規則・腳位查詢・孔位查詢・完整接線表・核對清單</span></summary>
+<summary>完整資料：查腳位、查孔位、完整接線表<span>線數明細・連通規則・腳位查詢・孔位查詢・完整接線表・核對清單</span></summary>
 <section id="sec-countdetail">
-  <h2>🔢 麵包板線數明細</h2>
+  <h2>麵包板線數明細</h2>
   <div class="card">
     <div class="callout blue" style="margin-top:0">D10 直接插 Arduino，<b>不算</b>麵包板的線，所以是 12 條，不是 13 條。</div>
     <div id="countBars"></div>
@@ -270,7 +373,7 @@ footer{margin-top:24px;text-align:center;color:var(--muted);font-size:14px}
 
 <!-- 連通規則 -->
 <section id="sec-rule">
-  <h2>🧩 麵包板連通規則</h2>
+  <h2>麵包板連通規則</h2>
   <div class="grid2">
     <div class="card">
       <div class="callout blue" style="margin-top:0">同一排：<b>左半邊 a～e 彼此相通</b>，<b>右半邊 f～j 彼此相通</b>。<br>中間有<b>溝槽</b>，所以<b>左右兩邊不相通</b>。⚠️ 不是整排都通！</div>
@@ -301,25 +404,25 @@ footer{margin-top:24px;text-align:center;color:var(--muted);font-size:14px}
 
 <!-- 腳位查詢 -->
 <section id="sec-pin">
-  <h2>📌 Arduino 腳位查詢</h2>
+  <h2>Arduino 腳位查詢</h2>
   <div class="card">
     <div class="lookup" id="pinLookup"></div>
-    <div class="detail" id="pinDetail">👆 點一個腳位，看它接到哪裡（上面的接線圖也會一起高亮）。</div>
+    <div class="detail" id="pinDetail">點一個腳位，看它接到哪裡（上面的接線圖也會一起高亮）。</div>
   </div>
 </section>
 
 <!-- 孔位查詢 -->
 <section id="sec-hole">
-  <h2>🔍 麵包板孔位查詢</h2>
+  <h2>麵包板孔位查詢</h2>
   <div class="card">
     <div class="lookup" id="holeLookup"></div>
-    <div class="detail" id="holeDetail">👆 點一個孔位，看它的用途（上面的接線圖也會一起高亮）。</div>
+    <div class="detail" id="holeDetail">點一個孔位，看它的用途（上面的接線圖也會一起高亮）。</div>
   </div>
 </section>
 
 <!-- 完整接線表 -->
 <section id="sec-table">
-  <h2>📋 完整接線表</h2>
+  <h2>完整接線表</h2>
   <div class="grid2">
     <div class="card" id="tableA"></div>
     <div class="card" id="tableB"></div>
@@ -328,7 +431,7 @@ footer{margin-top:24px;text-align:center;color:var(--muted);font-size:14px}
 
 <!-- 最後核對 -->
 <section id="sec-final">
-  <h2>✅ 最重要的核對清單</h2>
+  <h2>最重要的核對清單</h2>
   <div class="card">
     <table class="checklist">
       <tr><th>元件</th><th>要核對的位置</th></tr>
@@ -349,7 +452,7 @@ footer{margin-top:24px;text-align:center;color:var(--muted);font-size:14px}
 </details>
 
 <!-- 除錯 -->
-<details class="fold"><summary>🛠️ 接線不動？先看這裡</summary>
+<details class="fold"><summary>接線不動？先看這裡</summary>
 <section id="sec-debug">
   <div class="card">
     <div class="debug-tabs" id="dbgTabs">
@@ -366,7 +469,7 @@ footer{margin-top:24px;text-align:center;color:var(--muted);font-size:14px}
         <li><label><input type="checkbox"> <b>21b</b>：棕線（GND）</label></li>
         <li><label><input type="checkbox"> <b>D9</b>：黃／橘控制線（插 Arduino）</label></li>
       </ol>
-      <div class="callout blue" style="font-size:15px">🔌 小提醒：這三條是從 Servo 的<b>母頭</b>接出來的<b>公公線</b>，也看一下公頭有沒有插緊母頭。</div>
+      <div class="callout blue" style="font-size:15px">小提醒：這三條是從 Servo 的<b>母頭</b>接出來的<b>公公線</b>，也看一下公頭有沒有插緊母頭。</div>
       <div class="callout warn" style="font-size:15px">⚠️ 如果 Servo 1、Servo 2 同時出現抖動、不轉，或 Arduino 重新啟動，可能是供電不足，請先停止測試並舉手請老師協助。</div>
       <button class="btn sm" data-more="s1">三條線都正確，但還是不動 ▸</button>
       <div class="more hidden" id="more-s1"></div>
@@ -379,7 +482,7 @@ footer{margin-top:24px;text-align:center;color:var(--muted);font-size:14px}
         <li><label><input type="checkbox"> <b>21c</b>：棕線（GND）🆕</label></li>
         <li><label><input type="checkbox"> <b>D10</b>：黃／橘控制線（插 Arduino）🆕</label></li>
       </ol>
-      <div class="callout blue" style="font-size:15px">🔌 小提醒：這三條是從 Servo 的<b>母頭</b>接出來的<b>公公線</b>，也看一下公頭有沒有插緊母頭。</div>
+      <div class="callout blue" style="font-size:15px">小提醒：這三條是從 Servo 的<b>母頭</b>接出來的<b>公公線</b>，也看一下公頭有沒有插緊母頭。</div>
       <div class="callout warn" style="font-size:15px">⚠️ 如果 Servo 1、Servo 2 同時出現抖動、不轉，或 Arduino 重新啟動，可能是供電不足，請先停止測試並舉手請老師協助。</div>
       <button class="btn sm" data-more="s2">三條線都正確，但還是不動 ▸</button>
       <div class="more hidden" id="more-s2"></div>
@@ -846,22 +949,22 @@ function ledLis(){
 
 var FILTERS = {
   all:{keys:null, strips:[], html:function(){
-    return '<h3>👆 怎麼看</h3><div style="font-size:17px">點上面的按鈕，只看一個零件的線。<br>點圖上的<b>孔位</b>或 <b>Arduino 腳位</b>，這裡會告訴你它接什麼。</div>'; }},
+    return '<h3>怎麼看</h3><div style="font-size:17px">點上面的按鈕，只看一個零件的線。<br>點圖上的<b>孔位</b>或 <b>Arduino 腳位</b>，這裡會告訴你它接什麼。</div>'; }},
   new:{keys:["new"], strips:[], html:function(){
     return '<h3>🆕 今天只需要新增 Servo 2 的 3 條線</h3>'+
       '<ul>'+["s2-red","s2-brn","s2-sig"].map(function(id){ var w=WMAP[id]; var n={"s2-red":"紅線","s2-brn":"棕線","s2-sig":"黃／橘線"}[id];
         return '<li><span class="dot" style="background:'+w.color+'"></span><span class="big" style="font-size:21px">'+n+' → '+w.to+'</span></li>'; }).join("")+'</ul>'+
       '<div class="callout green">Servo 2 雖然有 3 條新接線，但只有<b>紅線 27c</b> 和<b>棕線 21c</b> 插在麵包板。<br><b>D10</b> 是直接插 Arduino。</div>'+
-      '<div class="callout warn">🔌 這 3 條線就是 <b>3 條公公線</b>：一端插進 Servo 2 的母頭，另一端插到 27c、21c、D10。</div>'+
+      '<div class="callout warn">這 3 條線就是 <b>3 條公公線</b>：一端插進 Servo 2 的母頭，另一端插到 27c、21c、D10。</div>'+
       '<div class="callout blue">所以麵包板上的線數是從上一堂的 <b>10 條</b>增加成 <b>12 條</b>，而不是 13 條。</div>'; }},
   tcs:{keys:["tcs"], strips:["27-L","21-L"], html:function(){
     return '<h3>TCS3200 顏色感測器</h3><div class="sub">2 條插麵包板（27d、21d），5 條插 Arduino（D2～D6）</div>'+listWires(["tcs-vcc","tcs-gnd","tcs-s0","tcs-s1","tcs-s2","tcs-s3","tcs-out"])+
       '<div class="callout blue">這塊 TCS3200 <b>兩側各有 5 個孔</b>：<br>一側：VCC、S1、S0、LED、GND<br>另一側：GND、OUT、S2、S3、VCC<br>灰色的孔（LED、另一個 VCC、另一個 GND）在接線資料中沒有使用。</div>'+
       '<div class="callout warn">不同廠牌的板子腳位位置可能不同，請以<b>板子上印的字</b>為準。</div>'; }},
   s1:{keys:["s1"], strips:["27-L","21-L"], html:function(){
-    return '<h3 style="color:#1565c0">第一顆伺服馬達 Servo 1</h3><div class="sub">控制線接 <b>D9</b></div>'+listWires(["s1-red","s1-brn","s1-sig"])+'<div class="callout warn">🔌 伺服馬達的線尾是<b>3 孔母頭</b>，不能直接插麵包板。<br>要另外拿 <b>3 條公公杜邦線</b>：一端插進母頭（棕、紅、橘各一孔），另一端再插到麵包板或 Arduino。</div>'; }},
+    return '<h3 style="color:#1565c0">第一顆伺服馬達 Servo 1</h3><div class="sub">控制線接 <b>D9</b></div>'+listWires(["s1-red","s1-brn","s1-sig"])+'<div class="callout warn">伺服馬達的線尾是<b>3 孔母頭</b>，不能直接插麵包板。<br>要另外拿 <b>3 條公公杜邦線</b>：一端插進母頭（棕、紅、橘各一孔），另一端再插到麵包板或 Arduino。</div>'; }},
   s2:{keys:["s2"], strips:["27-L","21-L"], html:function(){
-    return '<h3 style="color:#7b1fa2">第二顆伺服馬達 Servo 2 <span class="newtag">🆕 本堂新增</span></h3><div class="sub">控制線接 <b>D10</b>（不是 D9！）</div>'+listWires(["s2-red","s2-brn","s2-sig"])+'<div class="callout warn">🔌 伺服馬達的線尾是<b>3 孔母頭</b>，不能直接插麵包板。<br>要另外拿 <b>3 條公公杜邦線</b>：一端插進母頭（棕、紅、橘各一孔），另一端再插到麵包板或 Arduino。</div>'; }},
+    return '<h3 style="color:#7b1fa2">第二顆伺服馬達 Servo 2 <span class="newtag">🆕 本堂新增</span></h3><div class="sub">控制線接 <b>D10</b>（不是 D9！）</div>'+listWires(["s2-red","s2-brn","s2-sig"])+'<div class="callout warn">伺服馬達的線尾是<b>3 孔母頭</b>，不能直接插麵包板。<br>要另外拿 <b>3 條公公杜邦線</b>：一端插進母頭（棕、紅、橘各一孔），另一端再插到麵包板或 Arduino。</div>'; }},
   led:{keys:["led"], strips:["21-R","29-R"], html:function(){
     return '<h3>三顆 LED</h3><div class="sub">⚠️ 黃色 LED 是用來代表「藍色球」。</div>'+listWires(["d13","d11","d12","gnd2"])+'<ul>'+ledLis()+'</ul>'; }},
   power:{keys:["power"], strips:["27-L","21-L"], html:function(){
@@ -876,13 +979,13 @@ var FILTERS = {
       }).join('');
       return '<div style="background:'+light+';border:2px solid '+color+';border-radius:14px;padding:10px;margin:8px 0">'+
         '<div style="font-weight:900;font-size:17px;margin-bottom:6px">'+title+'</div>'+
-        '<div style="font-size:14px;margin-bottom:6px">⚡ '+src+'</div>'+
+        '<div style="font-size:14px;margin-bottom:6px">'+src+'</div>'+
         '<div style="display:flex;gap:5px;position:relative">'+holes+'</div>'+
         '<div style="height:6px;background:'+color+';border-radius:3px;margin:6px 2px 0;opacity:.85"></div>'+
         '<div style="font-size:12.5px;text-align:center;color:#475569;margin-top:2px">↑ 這 5 個孔在麵包板裡面是連在一起的</div></div>';
     }
     return '<h3>共用 5V／GND</h3>'+
-      '<div style="font-size:18px;font-weight:800;margin:4px 0 6px">🔌 把這兩排想成兩條「延長線」</div>'+
+      '<div style="font-size:18px;font-weight:800;margin:4px 0 6px">把這兩排想成兩條「延長線」</div>'+
       '<div class="sub" style="font-size:15px;color:#334155">Arduino 把電插進延長線，三個零件再從同一條延長線拿電。</div>'+
       strip("#e53935","#fff5f5","第 27 排 a～e：5V 延長線","Arduino 的 5V 插在 27a，電就流到整排",
         [["a","Arduino<br>5V"],["b","Servo 1"],["c","Servo 2",1],["d","TCS3200"],["e",""]])+
@@ -905,7 +1008,7 @@ function stripOf(h){ var m=/^(\d+)([a-j])$/.exec(h); var r=+m[1], half="abcde".i
 function holeHtml(h){
   var st=stripOf(h), I=HOLE_INFO[h];
   var mates=(st.half==="L"?"abcde":"fghij").split("").map(function(L){ return st.r+L; });
-  var out='<h3>🔍 孔位 '+h+(I&&I.isNew?' <span class="newtag">🆕 NEW</span>':'')+'</h3>';
+  var out='<h3>孔位 '+h+(I&&I.isNew?' <span class="newtag">🆕 NEW</span>':'')+'</h3>';
   out += I ? '<div class="big" style="font-size:20px;margin:4px 0 8px">'+h+' → '+esc(I.t)+'</div>' : '<div class="sub" style="font-size:17px">這個孔目前<b>沒有接線</b>。</div>';
   out += '<div class="callout blue">和它相通：<b>'+mates[0]+'～'+mates[4]+'</b>（第 '+st.r+' 排'+(st.half==="L"?"左半邊":"右半邊")+'）<br>和另一半邊<b>不相通</b>（中間有溝槽）。</div>';
   if(STRIP_DESC[st.key]) out += '<div class="callout warn">'+STRIP_DESC[st.key]+'</div>';
@@ -921,8 +1024,8 @@ function showHole(h, fromLookup){
 }
 function pinHtml(k){
   var I=PIN_INFO[k];
-  if(!I) return '<h3>📌 Arduino '+esc(k==="GNDB"?"GND":k)+'</h3><div class="sub" style="font-size:17px">這個腳位在本專題<b>沒有使用</b>。</div>';
-  var out='<h3>📌 Arduino '+pinName(k)+(I.isNew?' <span class="newtag">🆕 NEW</span>':'')+'</h3>';
+  if(!I) return '<h3>Arduino '+esc(k==="GNDB"?"GND":k)+'</h3><div class="sub" style="font-size:17px">這個腳位在本專題<b>沒有使用</b>。</div>';
+  var out='<h3>Arduino '+pinName(k)+(I.isNew?' <span class="newtag">🆕 NEW</span>':'')+'</h3>';
   out+='<div class="big" style="font-size:20px;margin:4px 0 8px">'+pinName(k)+' → '+esc(I.t)+'</div>';
   if(k==="D9") out+='<div class="callout blue">D9 ＝ 第一顆 Servo 1；第二顆 Servo 2 是 <b>D10</b>。</div>';
   if(k==="D10") out+='<div class="callout green">D10 是今天新增的線，<b>直接插 Arduino</b>，不插麵包板。<br>D9 ＝ Servo 1；D10 ＝ Servo 2。</div>';
@@ -941,13 +1044,13 @@ function showWire(id){
   var w=WMAP[id];
   setKeys([id]); setStrips(isHole(w.to)?[stripOf(w.to).key]:[]); selRing(null);
   svg.classList.remove("mode-new"); activeBtn(null); clearLookups();
-  info.innerHTML='<h3>🔌 '+esc(w.from)+(w.isNew?' <span class="newtag">🆕 NEW</span>':'')+'</h3><ul>'+wireLi(w)+'</ul>'+
+  info.innerHTML='<h3>'+esc(w.from)+(w.isNew?' <span class="newtag">🆕 NEW</span>':'')+'</h3><ul>'+wireLi(w)+'</ul>'+
     (isHole(w.to)?'<div class="sub">這條線插在麵包板，算在 12 條裡。</div>':'<div class="sub">這條線直接插 Arduino，不算麵包板線數。</div>');
 }
 var COMP = {
   tcs:function(){ applyFilter("tcs"); },
   "servo-plug":function(){ setKeys(["s1","s2"]); setStrips([]); selRing(null); activeBtn(null);
-    info.innerHTML='<h3>🔌 母頭與公公線</h3>'+'<div class="callout warn">🔌 伺服馬達的線尾是<b>3 孔母頭</b>，不能直接插麵包板。<br>要另外拿 <b>3 條公公杜邦線</b>：一端插進母頭（棕、紅、橘各一孔），另一端再插到麵包板或 Arduino。</div>'; }, s1:function(){ applyFilter("s1"); }, s2:function(){ applyFilter("s2"); },
+    info.innerHTML='<h3>母頭與公公線</h3>'+'<div class="callout warn">伺服馬達的線尾是<b>3 孔母頭</b>，不能直接插麵包板。<br>要另外拿 <b>3 條公公杜邦線</b>：一端插進母頭（棕、紅、橘各一孔），另一端再插到麵包板或 Arduino。</div>'; }, s1:function(){ applyFilter("s1"); }, s2:function(){ applyFilter("s2"); },
   "led-red":function(){ ledInfo(0); }, "led-green":function(){ ledInfo(1); }, "led-yellow":function(){ ledInfo(2); },
   res:function(){ setKeys(["res"]); setStrips(["21-R","29-R"]); selRing(null); activeBtn(null);
     info.innerHTML='<h3>限流電阻</h3><div class="big" style="font-size:20px">29g ↔ 21g</div><div class="callout blue">29 排右半邊（三顆 LED 短腳）→ 電阻 → 21 排右半邊 → 21h → Arduino GND。</div><div class="sub">電阻不算麵包板線數。</div>'; }
@@ -1081,7 +1184,7 @@ var CL_OLD=[
 ];
 function tgHtml(to){ var bb=/^\d+[a-j]/.test(to); return '<span class="tg '+(bb?'bb':'ar')+'">'+(bb?'麵包板':'Arduino')+'</span><b>'+esc(to)+'</b>'; }
 function ckHtml(it){ return '<label class="ck"><input type="checkbox"><span class="dot" style="background:'+it.c+'"></span><span>'+esc(it.n)+' → '+tgHtml(it.to)+'</span></label>'; }
-document.getElementById("clNew").innerHTML='<div class="cl-group cl-new"><h4>'+CL_NEW.t+'<button class="btn sm new" id="clShowNew">在圖上只看這 3 條</button></h4><div class="cl-items">'+CL_NEW.items.map(ckHtml).join("")+'</div></div>';
+document.getElementById("clNew").innerHTML='<div class="cl-group cl-new"><span class="sticker">NEW ✦ 今天</span><h4>'+CL_NEW.t.replace("🆕 ","")+'<button class="btn sm new" id="clShowNew">在圖上只看這 3 條</button></h4><div class="cl-items">'+CL_NEW.items.map(ckHtml).join("")+'</div></div>';
 document.getElementById("clOld").innerHTML=CL_OLD.map(function(g){ return '<div class="cl-group"><h4>'+g.t+'</h4>'+g.items.map(ckHtml).join("")+'</div>'; }).join("");
 var CL_TOTAL=CL_NEW.items.length+CL_OLD.reduce(function(s,g){ return s+g.items.length; },0);
 var clCard=document.querySelector(".checklist-card");
@@ -1089,7 +1192,7 @@ function updCL(){
   var boxes=clCard.querySelectorAll("label.ck input"), n=0;
   boxes.forEach(function(b){ b.parentNode.classList.toggle("done",b.checked); if(b.checked) n++; });
   document.getElementById("clProg").style.width=(n/CL_TOTAL*100)+"%";
-  document.getElementById("clMsg").textContent = n===CL_TOTAL ? "🎉 全部 "+CL_TOTAL+" 項都接好了！" : "已完成 "+n+" / "+CL_TOTAL;
+  document.getElementById("clMsg").innerHTML = n===CL_TOTAL ? "全部接好了！🎉" : n+' <span class="of">/ '+CL_TOTAL+' 已完成</span>';
 }
 clCard.addEventListener("change",updCL);
 document.getElementById("clReset").addEventListener("click",function(){ clCard.querySelectorAll("label.ck input").forEach(function(b){ b.checked=false; }); updCL(); });
