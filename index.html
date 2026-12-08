@@ -325,6 +325,7 @@ footer{margin-top:24px;text-align:center;color:var(--muted);font-size:14px}
         <li><label><input type="checkbox"> <b>21b</b>：棕線（GND）</label></li>
         <li><label><input type="checkbox"> <b>D9</b>：黃／橘控制線（插 Arduino）</label></li>
       </ol>
+      <div class="callout blue" style="font-size:15px">🔌 小提醒：這三條是從 Servo 的<b>母頭</b>接出來的<b>公公線</b>，也看一下公頭有沒有插緊母頭。</div>
       <button class="btn sm" data-show="s1">在圖上顯示 Servo 1 的線</button>
       <button class="btn sm" data-more="s1">三條線都正確，但還是不動 ▸</button>
       <div class="more hidden" id="more-s1"></div>
@@ -337,6 +338,7 @@ footer{margin-top:24px;text-align:center;color:var(--muted);font-size:14px}
         <li><label><input type="checkbox"> <b>21c</b>：棕線（GND）🆕</label></li>
         <li><label><input type="checkbox"> <b>D10</b>：黃／橘控制線（插 Arduino）🆕</label></li>
       </ol>
+      <div class="callout blue" style="font-size:15px">🔌 小提醒：這三條是從 Servo 的<b>母頭</b>接出來的<b>公公線</b>，也看一下公頭有沒有插緊母頭。</div>
       <button class="btn sm" data-show="s2">在圖上顯示 Servo 2 的線</button>
       <button class="btn sm" data-more="s2">三條線都正確，但還是不動 ▸</button>
       <div class="more hidden" id="more-s2"></div>
@@ -603,26 +605,35 @@ TCS_PINS.forEach(function(q){
 });
 s.push('</g>');
 
-// ---- Servo ----
+// ---- Servo（SG90 外型；線尾是 3 孔母頭，用公公線接出）----
 function servo(id,x,num,color,title,cn,pins,isNew){
   var o=[], k=id+(isNew?" new":"");
   o.push('<g data-k="'+k+'" data-comp="'+id+'">');
-  o.push('<rect x="'+x+'" y="20" width="110" height="120" rx="12" fill="'+color+'" stroke="rgba(0,0,0,.35)" stroke-width="2"/>');
-  o.push('<circle cx="'+(x+32)+'" cy="52" r="17" fill="#fff" opacity=".95"/><rect x="'+(x+12)+'" y="47" width="40" height="10" rx="5" fill="#eceff1" stroke="#90a4ae"/><circle cx="'+(x+32)+'" cy="52" r="4" fill="#90a4ae"/>');
-  o.push('<circle cx="'+(x+84)+'" cy="46" r="17" fill="#fff"/><text x="'+(x+84)+'" y="54" text-anchor="middle" font-size="22" font-weight="900" fill="'+color+'">'+num+'</text>');
-  o.push('<text x="'+(x+55)+'" y="98" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">'+title+'</text>');
-  o.push('<text x="'+(x+55)+'" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">'+cn+'</text>');
-  var xs=[pins.brn,pins.red,pins.sig];
-  o.push('<rect x="'+(xs[0]-10)+'" y="140" width="'+(xs[2]-xs[0]+20)+'" height="13" rx="3" fill="#212121"/>');
-  o.push('<text x="'+pins.brn+'" y="150.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">棕</text>');
-  o.push('<text x="'+pins.red+'" y="150.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">紅</text>');
-  o.push('<text x="'+pins.sig+'" y="150.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">橘</text>');
+  // 固定耳
+  o.push('<rect x="'+(x-5)+'" y="50" width="120" height="16" rx="4" fill="'+color+'" stroke="rgba(0,0,0,.35)" stroke-width="1.5"/>');
+  o.push('<circle cx="'+(x+1)+'" cy="58" r="2.6" fill="#fff" opacity=".8"/><circle cx="'+(x+109)+'" cy="58" r="2.6" fill="#fff" opacity=".8"/>');
+  o.push('<rect x="'+x+'" y="20" width="110" height="84" rx="10" fill="'+color+'" stroke="rgba(0,0,0,.35)" stroke-width="2"/>');
+  // 舵盤（偏一邊）
+  o.push('<circle cx="'+(x+28)+'" cy="40" r="12" fill="#fff" opacity=".95"/><rect x="'+(x+10)+'" y="35" width="36" height="10" rx="5" fill="#eceff1" stroke="#90a4ae"/><circle cx="'+(x+28)+'" cy="40" r="3.5" fill="#90a4ae"/>');
+  o.push('<circle cx="'+(x+86)+'" cy="38" r="14" fill="#fff"/><text x="'+(x+86)+'" y="45.5" text-anchor="middle" font-size="20" font-weight="900" fill="'+color+'">'+num+'</text>');
+  o.push('<text x="'+(x+55)+'" y="78" text-anchor="middle" font-size="17" font-weight="900" fill="#fff">'+title+'</text>');
+  o.push('<text x="'+(x+55)+'" y="96" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">'+cn+'</text>');
+  var xs=[pins.brn,pins.red,pins.sig], cols=["#8d5524","#e53935","#ef6c00"], names=["棕","紅","橘"];
+  var xc=(xs[0]+xs[2])/2;
+  // 馬達本身的排線
+  xs.forEach(function(px,i){ o.push('<line x1="'+(xc+(px-xc)*0.35)+'" y1="104" x2="'+px+'" y2="119" stroke="'+cols[i]+'" stroke-width="3"/>'); });
+  // 3 孔母頭
+  o.push('<rect x="'+(xs[0]-10)+'" y="118" width="'+(xs[2]-xs[0]+20)+'" height="20" rx="3" fill="#212121"/>');
+  xs.forEach(function(px,i){ o.push('<text x="'+px+'" y="130" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">'+names[i]+'</text><rect x="'+(px-2.5)+'" y="132" width="5" height="5" fill="#555"/>'); });
+  // 公公線的公頭（金屬針插進母頭）
+  xs.forEach(function(px){ o.push('<rect x="'+(px-1.5)+'" y="134" width="3" height="8" fill="#cfd8dc" stroke="#78909c" stroke-width=".6"/><rect x="'+(px-4)+'" y="141" width="8" height="10" rx="1.5" fill="#37474f"/>'); });
   if(isNew){ o.push(pill(x+55,13,"🆕 本堂新增","#16a34a","#dcfce7",12)); }
   o.push('</g>');
   return o.join("");
 }
 s.push(servo("s1",20,"1","#1565c0","Servo 1","第一顆伺服馬達",SRV.s1,false));
 s.push(servo("s2",145,"2","#7b1fa2","Servo 2","第二顆伺服馬達",SRV.s2,true));
+s.push('<g data-k="s1 s2 new" data-comp="servo-plug"><text x="137" y="133" text-anchor="middle" font-size="11.5" font-weight="900" fill="#334155">◀ 母頭 ▶</text><text x="137" y="160" text-anchor="middle" font-size="11.5" font-weight="900" fill="#b45309">◀ 公公線 ▶</text></g>');
 
 // ---- Arduino UNO ----
 s.push('<g id="arduino">');
@@ -676,7 +687,8 @@ WIRES.forEach(function(w){
   g+='</g>';
   wireLayer.push(g);
   var a=w.pts[0], b=w.pts[w.pts.length-1];
-  plugLayer.push('<g data-k="'+kk+'"><circle cx="'+a[0]+'" cy="'+a[1]+'" r="5" fill="'+w.color+'" stroke="#fff" stroke-width="1.5"/><circle cx="'+b[0]+'" cy="'+b[1]+'" r="6.5" fill="'+w.color+'" stroke="#fff" stroke-width="2"/></g>');
+  var startPlug = /^s[12]-/.test(w.id) ? '' : '<circle cx="'+a[0]+'" cy="'+a[1]+'" r="5" fill="'+w.color+'" stroke="#fff" stroke-width="1.5"/>';
+  plugLayer.push('<g data-k="'+kk+'">'+startPlug+'<circle cx="'+b[0]+'" cy="'+b[1]+'" r="6.5" fill="'+w.color+'" stroke="#fff" stroke-width="2"/></g>');
   if(w.lab){
     pillLayer.push('<g data-k="'+kk+'" data-wire="'+w.id+'" style="cursor:pointer">'+pill(w.lx||547,w.ly,w.lab,w.isNew?"#16a34a":w.color,w.isNew?"#dcfce7":"#fff",12.5)+'</g>');
   }
@@ -774,15 +786,16 @@ var FILTERS = {
       '<ul>'+["s2-red","s2-brn","s2-sig"].map(function(id){ var w=WMAP[id]; var n={"s2-red":"紅線","s2-brn":"棕線","s2-sig":"黃／橘線"}[id];
         return '<li><span class="dot" style="background:'+w.color+'"></span><span class="big" style="font-size:21px">'+n+' → '+w.to+'</span></li>'; }).join("")+'</ul>'+
       '<div class="callout green">Servo 2 雖然有 3 條新接線，但只有<b>紅線 27c</b> 和<b>棕線 21c</b> 插在麵包板。<br><b>D10</b> 是直接插 Arduino。</div>'+
+      '<div class="callout warn">🔌 這 3 條線就是 <b>3 條公公線</b>：一端插進 Servo 2 的母頭，另一端插到 27c、21c、D10。</div>'+
       '<div class="callout blue">所以麵包板上的線數是從上一堂的 <b>10 條</b>增加成 <b>12 條</b>，而不是 13 條。</div>'; }},
   tcs:{keys:["tcs"], strips:["27-L","21-L"], html:function(){
     return '<h3>TCS3200 顏色感測器</h3><div class="sub">2 條插麵包板（27d、21d），5 條插 Arduino（D2～D6）</div>'+listWires(["tcs-vcc","tcs-gnd","tcs-s0","tcs-s1","tcs-s2","tcs-s3","tcs-out"])+
       '<div class="callout blue">這塊 TCS3200 <b>兩側各有 5 個孔</b>：<br>一側：VCC、S1、S0、LED、GND<br>另一側：GND、OUT、S2、S3、VCC<br>灰色的孔（LED、另一個 VCC、另一個 GND）在接線資料中沒有使用。</div>'+
       '<div class="callout warn">不同廠牌的板子腳位位置可能不同，請以<b>板子上印的字</b>為準。</div>'; }},
   s1:{keys:["s1"], strips:["27-L","21-L"], html:function(){
-    return '<h3 style="color:#1565c0">第一顆伺服馬達 Servo 1</h3><div class="sub">控制線接 <b>D9</b></div>'+listWires(["s1-red","s1-brn","s1-sig"]); }},
+    return '<h3 style="color:#1565c0">第一顆伺服馬達 Servo 1</h3><div class="sub">控制線接 <b>D9</b></div>'+listWires(["s1-red","s1-brn","s1-sig"])+'<div class="callout warn">🔌 伺服馬達的線尾是<b>3 孔母頭</b>，不能直接插麵包板。<br>要另外拿 <b>3 條公公杜邦線</b>：一端插進母頭（棕、紅、橘各一孔），另一端再插到麵包板或 Arduino。</div>'; }},
   s2:{keys:["s2"], strips:["27-L","21-L"], html:function(){
-    return '<h3 style="color:#7b1fa2">第二顆伺服馬達 Servo 2 <span class="newtag">🆕 本堂新增</span></h3><div class="sub">控制線接 <b>D10</b>（不是 D9！）</div>'+listWires(["s2-red","s2-brn","s2-sig"]); }},
+    return '<h3 style="color:#7b1fa2">第二顆伺服馬達 Servo 2 <span class="newtag">🆕 本堂新增</span></h3><div class="sub">控制線接 <b>D10</b>（不是 D9！）</div>'+listWires(["s2-red","s2-brn","s2-sig"])+'<div class="callout warn">🔌 伺服馬達的線尾是<b>3 孔母頭</b>，不能直接插麵包板。<br>要另外拿 <b>3 條公公杜邦線</b>：一端插進母頭（棕、紅、橘各一孔），另一端再插到麵包板或 Arduino。</div>'; }},
   led:{keys:["led"], strips:["21-R","29-R"], html:function(){
     return '<h3>三顆 LED</h3><div class="sub">⚠️ 黃色 LED 是用來代表「藍色球」。</div>'+listWires(["d13","d11","d12","gnd2"])+'<ul>'+ledLis()+'</ul>'; }},
   power:{keys:["power"], strips:["27-L","21-L"], html:function(){
@@ -845,7 +858,9 @@ function showWire(id){
     (isHole(w.to)?'<div class="sub">這條線插在麵包板，算在 12 條裡。</div>':'<div class="sub">這條線直接插 Arduino，不算麵包板線數。</div>');
 }
 var COMP = {
-  tcs:function(){ applyFilter("tcs"); }, s1:function(){ applyFilter("s1"); }, s2:function(){ applyFilter("s2"); },
+  tcs:function(){ applyFilter("tcs"); },
+  "servo-plug":function(){ setKeys(["s1","s2"]); setStrips([]); selRing(null); activeBtn(null);
+    info.innerHTML='<h3>🔌 母頭與公公線</h3>'+'<div class="callout warn">🔌 伺服馬達的線尾是<b>3 孔母頭</b>，不能直接插麵包板。<br>要另外拿 <b>3 條公公杜邦線</b>：一端插進母頭（棕、紅、橘各一孔），另一端再插到麵包板或 Arduino。</div>'; }, s1:function(){ applyFilter("s1"); }, s2:function(){ applyFilter("s2"); },
   "led-red":function(){ ledInfo(0); }, "led-green":function(){ ledInfo(1); }, "led-yellow":function(){ ledInfo(2); },
   res:function(){ setKeys(["res"]); setStrips(["21-R","29-R"]); selRing(null); activeBtn(null);
     info.innerHTML='<h3>限流電阻</h3><div class="big" style="font-size:20px">29g ↔ 21g</div><div class="callout blue">29 排右半邊（三顆 LED 短腳）→ 電阻 → 21 排右半邊 → 21h → Arduino GND。</div><div class="sub">電阻不算麵包板線數。</div>'; }
