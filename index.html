@@ -618,7 +618,7 @@ label.ck:hover .dot{animation:dotb .45s ease}
 </details>
 
 <!-- 除錯 -->
-<details class="fold"><summary><svg class="si" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#a7e3c4"/><path d="M8 16l5-5m1-4a3 3 0 1 0 3 3" stroke="#13764c" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>接線不動？先看這裡</summary>
+<details class="fold" id="debugFold"><summary><svg class="si" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#a7e3c4"/><path d="M8 16l5-5m1-4a3 3 0 1 0 3 3" stroke="#13764c" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>接線不動？先看這裡</summary>
 <section id="sec-debug">
   <div class="card">
     <div class="debug-tabs" id="dbgTabs">
@@ -1471,6 +1471,17 @@ if(LOG_URL){
     sendLog(gt,b.closest("label").textContent.replace(/\s+/g," ").replace(/(麵包板|Arduino)(?=[0-9A-Z])/g,"$1 ").trim(),b.checked?"勾選":"取消");
   });
   document.getElementById("clReset").addEventListener("click",function(){ sendLog("","","全部取消",0); });
+  /* 03 後面的區塊：打開、查腳位、查孔位、除錯分頁和勾選，都記成「查看」 */
+  function tx(el){ return (el.textContent||"").replace(/\s+/g," ").trim(); }
+  var tch=document.getElementById("teacher"), dbg=document.getElementById("debugFold");
+  if(tch) tch.addEventListener("toggle",function(){ if(tch.open) sendLog("完整資料","打開「完整資料」","查看"); });
+  if(dbg) dbg.addEventListener("toggle",function(){ if(dbg.open) sendLog("除錯","打開「接線不動？先看這裡」","查看"); });
+  document.getElementById("pinLookup").addEventListener("click",function(e){ var b=e.target.closest("button"); if(b) sendLog("腳位查詢",tx(b),"查看"); });
+  document.getElementById("holeLookup").addEventListener("click",function(e){ var b=e.target.closest("button"); if(b) sendLog("孔位查詢",tx(b),"查看"); });
+  document.getElementById("dbgTabs").addEventListener("click",function(e){ var b=e.target.closest("button"); if(b) sendLog("除錯","切到「"+tx(b)+"」","查看"); });
+  if(dbg) dbg.addEventListener("change",function(e){ var b=e.target; if(!b.matches('input[type=checkbox]')) return;
+    var box=b.closest(".dbg"), t=box&&box.querySelector(".big");
+    sendLog("除錯"+(t?"："+tx(t).replace(/，?先檢查：?$/,""):""),(b.checked?"勾 ":"取消 ")+tx(b.closest("label")||b.parentNode),"查看"); });
 }
 document.getElementById("clReset").addEventListener("click",function(){ clCard.querySelectorAll("label.ck input").forEach(function(b){ b.checked=false; }); updCL(); });
 document.getElementById("clShowNew").addEventListener("click",function(){ applyFilter("new"); document.getElementById("step1").scrollIntoView({behavior:"smooth"}); });
