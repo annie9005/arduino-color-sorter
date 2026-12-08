@@ -145,6 +145,24 @@ details.teacher > summary span{display:block;font-size:14px;font-weight:600;colo
 details.teacher[open]{background:transparent}
 details.legend-d{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
 details.legend-d summary{cursor:pointer;font-weight:800;font-size:15px;color:#334155}
+.checklist-card{border:3px solid #16a34a}
+.cl-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.cl-msg{font-size:20px;font-weight:900}
+.cl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.cl-group{border:2px solid var(--line);border-radius:14px;padding:8px 12px;background:#fff}
+.cl-group h4{margin:0 0 4px;font-size:17px}
+.cl-new{border-color:#16a34a;background:#f0fdf4;margin:10px 0}
+.cl-new h4{color:#15803d;font-size:19px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cl-new .cl-items{display:flex;flex-wrap:wrap;gap:4px 24px}
+.cl-sub{font-weight:800;color:#475569;margin:12px 0 8px}
+label.ck{display:flex;align-items:center;gap:8px;padding:5px 2px;font-size:17px;cursor:pointer;border-bottom:1px dashed var(--line)}
+label.ck:last-child{border-bottom:none}
+label.ck input{width:22px;height:22px;accent-color:#16a34a;flex:none}
+label.ck.done{color:#94a3b8;text-decoration:line-through}
+label.ck b{font-size:18px}
+details.fold{margin-top:10px;background:#fff;border-radius:18px;box-shadow:0 1px 3px rgba(15,23,42,.08);padding:4px 14px}
+details.fold > summary{cursor:pointer;font-size:19px;font-weight:900;padding:10px 0}
+details.fold section{margin-top:0}
 footer{margin-top:24px;text-align:center;color:var(--muted);font-size:14px}
 
 /* ===== SVG ===== */
@@ -177,18 +195,16 @@ footer{margin-top:24px;text-align:center;color:var(--muted);font-size:14px}
   </div>
 </header>
 
-<h2 class="step"><span class="num">①</span> 今天要做什麼</h2>
-<div class="newbar">
-  <div class="title">🆕 本堂新增 3 條線</div>
-  <div class="chips">
-    <span class="chip"><span class="dot" style="background:#e53935"></span>Servo 2 紅線 → 27c</span>
-    <span class="chip"><span class="dot" style="background:#8d5524"></span>Servo 2 棕線 → 21c</span>
-    <span class="chip"><span class="dot" style="background:#ffa000"></span>Servo 2 黃／橘控制線 → D10</span>
-  </div>
-  <button class="btn big-new" id="btnOnlyNew">🆕 只看今天新增接線</button>
+<h2 class="step" id="step1"><span class="num">①</span> 接線清單 <small>照著接，接好一條就勾一條</small></h2>
+<div class="card checklist-card">
+  <div class="cl-top"><div id="clMsg" class="cl-msg">已完成 0 / 26</div><button class="btn sm" id="clReset">全部取消勾選</button></div>
+  <div class="progress"><div id="clProg"></div></div>
+  <div id="clNew"></div>
+  <div class="cl-sub">上一堂已經接好的線（確認一下有沒有鬆掉）</div>
+  <div class="cl-grid" id="clOld"></div>
 </div>
 
-<h2 class="step" id="step2"><span class="num">②</span> 對照接線圖 <small>點按鈕只看某個元件；點圖上的腳位或孔位看用途</small></h2>
+<h2 class="step" id="step2"><span class="num">②</span> 看接線圖 <small>點按鈕只看某個元件；點圖上的腳位或孔位看用途</small></h2>
 <div class="toolbar" id="filters">
   <button class="btn active" data-f="all">全部接線</button>
   <button class="btn" data-f="tcs">TCS3200</button>
@@ -247,8 +263,8 @@ footer{margin-top:24px;text-align:center;color:var(--muted);font-size:14px}
 </section>
 
 <!-- 除錯 -->
+<details class="fold"><summary>🛠️ 接線不動？先看這裡</summary>
 <section id="sec-debug">
-  <h2>🛠️ 接線不動？先看這裡</h2>
   <div class="card">
     <div class="debug-tabs" id="dbgTabs">
       <button class="btn s1 active" data-d="s1">Servo 1 不動</button>
@@ -308,6 +324,7 @@ footer{margin-top:24px;text-align:center;color:var(--muted);font-size:14px}
     </div>
   </div>
 </section>
+</details>
 
 <details class="teacher" id="teacher">
 <summary>📋 完整資料（老師用）<span>線數明細・連通規則・腳位查詢・孔位查詢・完整接線表・核對清單</span></summary>
@@ -819,7 +836,7 @@ function setStrips(list){
 function selRing(p,r){ var c=document.getElementById("selRing"); if(!p){ c.setAttribute("cx",-50); c.setAttribute("cy",-50); return;} c.setAttribute("cx",p[0]); c.setAttribute("cy",p[1]); c.setAttribute("r",r||13); }
 function activeBtn(f){
   document.querySelectorAll("#filters .btn").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-f")===f); });
-  document.getElementById("btnOnlyNew").textContent = f==="new" ? "↩ 回到全部接線" : "🆕 只看今天新增接線";
+
 }
 function wireLi(w){
   return '<li><span class="dot" style="background:'+w.color+'"></span><span><b>'+esc(w.from)+'</b> → <b>'+toTxt(w.to)+'</b>'+(w.isNew?' <span class="newtag">🆕 NEW</span>':'')+'</span></li>';
@@ -957,10 +974,6 @@ svg.addEventListener("click",function(e){
 });
 
 document.querySelectorAll("#filters .btn").forEach(function(b){ b.addEventListener("click",function(){ applyFilter(b.getAttribute("data-f")); }); });
-document.getElementById("btnOnlyNew").addEventListener("click",function(){
-  applyFilter(curFilter==="new" && svg.classList.contains("mode-new") ? "all" : "new");
-  document.querySelector(".main").scrollIntoView({behavior:"smooth",block:"start"});
-});
 document.getElementById("tgConn").addEventListener("change",function(e){ svg.classList.toggle("hide-conn",!e.target.checked); });
 document.getElementById("tgLbl").addEventListener("change",function(e){ svg.classList.toggle("hide-hlabels",!e.target.checked); });
 
@@ -1066,6 +1079,37 @@ LEDS.forEach(function(L){ var exp={"led-red":["30j","29j"],"led-green":["28i","2
 var v=document.getElementById("verify");
 if(errs.length){ v.className="verify fail"; v.innerHTML="❌ 自動核對發現問題：<br>"+errs.map(esc).join("<br>"); }
 else { v.className="verify pass"; v.innerHTML="✅ 網頁自動核對通過："+SPEC.length+" 條跳線的終點都畫在指定孔位／腳位；麵包板 "+bbWires.length+" 條；本堂新增 27c、21c、D10；LED 與電阻孔位正確。"; }
+
+
+/* ================= 接線清單 ================= */
+var LEG="#9e9e9e";
+function wItem(id,name){ var w=WMAP[id]; return {c:w.color,n:name,to:w.to}; }
+function ledItems(L){ return [wItem({"led-red":"d13","led-green":"d11","led-yellow":"d12"}[L.id],L.pin), {c:LEG,n:"長腳",to:L.long}, {c:LEG,n:"短腳",to:L.short}]; }
+var CL_NEW={t:"🆕 今天要接：第二顆伺服馬達 Servo 2", items:[wItem("s2-red","紅線"),wItem("s2-brn","棕線"),wItem("s2-sig","黃／橘控制線")]};
+var CL_OLD=[
+ {t:"TCS3200 顏色感測器", items:[wItem("tcs-vcc","VCC"),wItem("tcs-gnd","GND"),wItem("tcs-s0","S0"),wItem("tcs-s1","S1"),wItem("tcs-s2","S2"),wItem("tcs-s3","S3"),wItem("tcs-out","OUT")]},
+ {t:"第一顆伺服馬達 Servo 1", items:[wItem("s1-red","紅線"),wItem("s1-brn","棕線"),wItem("s1-sig","黃／橘控制線")]},
+ {t:"Arduino 電源", items:[wItem("p-5v","5V"),wItem("p-gnd","GND")]},
+ {t:"紅 LED", items:ledItems(LEDS[0])},
+ {t:"綠 LED", items:ledItems(LEDS[1])},
+ {t:"黃 LED（代表藍色球）", items:ledItems(LEDS[2])},
+ {t:"LED 回路", items:[{c:"#e8c99b",n:"限流電阻",to:"29g ↔ 21g"},wItem("gnd2","另一個 GND")]}
+];
+function ckHtml(it){ return '<label class="ck"><input type="checkbox"><span class="dot" style="background:'+it.c+'"></span><span>'+esc(it.n)+' → <b>'+esc(it.to)+'</b></span></label>'; }
+document.getElementById("clNew").innerHTML='<div class="cl-group cl-new"><h4>'+CL_NEW.t+'<button class="btn sm new" id="clShowNew">在圖上只看這 3 條</button></h4><div class="cl-items">'+CL_NEW.items.map(ckHtml).join("")+'</div></div>';
+document.getElementById("clOld").innerHTML=CL_OLD.map(function(g){ return '<div class="cl-group"><h4>'+g.t+'</h4>'+g.items.map(ckHtml).join("")+'</div>'; }).join("");
+var CL_TOTAL=CL_NEW.items.length+CL_OLD.reduce(function(s,g){ return s+g.items.length; },0);
+var clCard=document.querySelector(".checklist-card");
+function updCL(){
+  var boxes=clCard.querySelectorAll("label.ck input"), n=0;
+  boxes.forEach(function(b){ b.parentNode.classList.toggle("done",b.checked); if(b.checked) n++; });
+  document.getElementById("clProg").style.width=(n/CL_TOTAL*100)+"%";
+  document.getElementById("clMsg").textContent = n===CL_TOTAL ? "🎉 全部 "+CL_TOTAL+" 項都接好了！" : "已完成 "+n+" / "+CL_TOTAL;
+}
+clCard.addEventListener("change",updCL);
+document.getElementById("clReset").addEventListener("click",function(){ clCard.querySelectorAll("label.ck input").forEach(function(b){ b.checked=false; }); updCL(); });
+document.getElementById("clShowNew").addEventListener("click",function(){ applyFilter("new"); document.getElementById("step2").scrollIntoView({behavior:"smooth"}); });
+updCL();
 
 applyFilter("all");
 })();
