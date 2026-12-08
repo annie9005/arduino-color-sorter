@@ -154,6 +154,9 @@ details.legend-d summary{cursor:pointer;font-weight:800;font-size:15px;color:#33
 .cl-new{border-color:#16a34a;background:#f0fdf4;margin:10px 0}
 .cl-new h4{color:#15803d;font-size:19px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .cl-new .cl-items{display:flex;flex-wrap:wrap;gap:4px 24px}
+.cl-final{margin-top:12px;border:2px dashed #16a34a;border-radius:14px;padding:10px 14px;background:#f0fdf4;font-size:17px;line-height:1.7}
+.cl-final .count-big{font-size:26px;font-weight:900;color:#15803d}
+.cl-final small{color:#475569;font-weight:600;margin-left:4px}
 .cl-sub{font-weight:800;color:#475569;margin:12px 0 8px}
 label.ck{display:flex;align-items:center;gap:8px;padding:5px 2px;font-size:17px;cursor:pointer;border-bottom:1px dashed var(--line)}
 label.ck:last-child{border-bottom:none}
@@ -207,6 +210,7 @@ footer{margin-top:24px;text-align:center;color:var(--muted);font-size:14px}
   <div id="clNew"></div>
   <div class="cl-sub">上一堂已經接好的線（確認一下有沒有鬆掉）</div>
   <div class="cl-grid" id="clOld"></div>
+  <div class="cl-final">✅ <b>最後數一數：</b>麵包板上的跳線應該剛好 <span class="count-big" id="countTotal">12 條</span><small>（上一堂 10 條 ＋ 今天 2 條：27c、21c；LED 的腳和電阻不算）</small><br>多了或少了，回去對照上面的清單。</div>
 </div>
 
 <h2 class="step" id="step2"><span class="num">②</span> 看接線圖 <small>點按鈕只看某個元件；點圖上的腳位或孔位看用途</small></h2>
@@ -254,19 +258,6 @@ footer{margin-top:24px;text-align:center;color:var(--muted);font-size:14px}
 </div>
 
 <h2 class="step" id="step3"><span class="num">③</span> 檢查與除錯</h2>
-<!-- 線數檢查 -->
-<section id="sec-count">
-  <h2>🔢 麵包板線數檢查</h2>
-  <div class="card">
-    <div style="font-size:19px;font-weight:800">麵包板上應該有 <span class="count-big" id="countTotal" style="font-size:34px">12 條</span>　<span style="font-size:15px;color:var(--muted);font-weight:600">上一堂 10 條 ＋ 今天 2 條（27c、21c）</span></div>
-    <b style="font-size:17px;display:block;margin-top:8px">插好一個就勾一個：</b>
-    <div class="checkholes" id="checkHoles"></div>
-    <div class="progress"><div id="checkProg"></div></div>
-    <div id="checkMsg" style="margin-top:6px;font-weight:800">已確認 0 / 12</div>
-    <button class="btn sm" id="checkReset" style="margin-top:8px">全部取消勾選</button>
-  </div>
-</section>
-
 <!-- 除錯 -->
 <details class="fold"><summary>🛠️ 接線不動？先看這裡</summary>
 <section id="sec-debug">
@@ -999,18 +990,6 @@ document.getElementById("countBars").innerHTML = rowOrder.map(function(r){
     list.map(function(w){ return '<span class="b'+(w.isNew?' new':'')+'" title="'+w.to+'">'+w.to.replace(r,"")+'</span>'; }).join("")+'</span></div>';
 }).join("")+'<div class="countbar" style="border-top:2px solid #0f766e;padding-top:6px"><span class="lab">總共：'+bbWires.length+' 條</span><span style="font-size:15px;color:#555">4 + 5 + 1 + 1 + 1 = 12</span></div>';
 document.getElementById("countTotal").textContent = bbWires.length+" 條";
-
-var CHECK_HOLES=["27a","27b","27c","27d","21a","21b","21c","21d","21h","30g","28g","26g"];
-var ch=document.getElementById("checkHoles");
-ch.innerHTML=CHECK_HOLES.map(function(h){ var nw=HOLE_INFO[h].isNew; return '<label'+(nw?' style="border-color:#16a34a"':'')+'><input type="checkbox" value="'+h+'">'+h+(nw?' 🆕':'')+'</label>'; }).join("");
-function updCheck(){
-  var boxes=ch.querySelectorAll("input"), n=0;
-  boxes.forEach(function(b){ b.parentNode.classList.toggle("ok",b.checked); if(b.checked) n++; });
-  document.getElementById("checkProg").style.width=(n/12*100)+"%";
-  document.getElementById("checkMsg").textContent = n===12 ? "🎉 已確認 12 / 12，麵包板線數正確！" : "已確認 "+n+" / 12";
-}
-ch.addEventListener("change",updCheck);
-document.getElementById("checkReset").addEventListener("click",function(){ ch.querySelectorAll("input").forEach(function(b){ b.checked=false; }); updCheck(); });
 
 /* ================= 腳位 / 孔位查詢 ================= */
 var PIN_ORDER=["D2","D3","D4","D5","D6","D9","D10","D11","D12","D13","5V","GND","GND2"];
