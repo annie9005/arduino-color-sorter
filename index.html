@@ -212,14 +212,17 @@ header::after{content:"SORT";position:absolute;right:-10px;bottom:-40px;font:900
 header h1{font-size:clamp(26px,3.4vw,44px);line-height:1.2;letter-spacing:.5px;max-width:15em}
 header p{font-size:16px;margin-top:10px;color:var(--muted)}
 .balls{position:absolute;right:clamp(16px,6vw,110px);top:50%;transform:translateY(-50%);display:flex;gap:10px;z-index:1}
-.balls svg{width:clamp(34px,4.2vw,54px);height:auto;animation:bob 2.6s ease-in-out infinite}
-.balls svg:nth-child(2){animation-delay:.3s} .balls svg:nth-child(3){animation-delay:.6s}
-@keyframes bob{50%{transform:translateY(-6px)}}
+.balls{gap:14px}
+.balls svg{width:clamp(44px,4.6vw,62px);height:auto;overflow:visible;cursor:pointer}
+.balls .bb{animation:hop 1.8s cubic-bezier(.3,0,.4,1) infinite;transform-origin:24px 37px}
+@keyframes hop{0%,100%{transform:translateY(0) scale(1.06,.94)}12%{transform:translateY(0) scale(1)}45%{transform:translateY(-12px)}80%{transform:translateY(0)}}
+.balls svg:hover .bb{animation:spin .6s ease}
+@keyframes spin{0%{transform:translateY(0)}40%{transform:translateY(-22px) rotate(180deg)}100%{transform:translateY(0) rotate(360deg)}}
 @media (max-width:700px){.balls{position:static;transform:none;margin-top:16px}}
 
 /* 段落標題：大號序號 */
 .step{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:56px 0 18px;font-size:clamp(22px,2.4vw,30px);letter-spacing:.5px}
-.step .num{all:unset;font:900 clamp(34px,3.6vw,48px)/1 var(--round);color:var(--coral);letter-spacing:-1px}
+.step .num{all:unset;position:relative;padding-bottom:6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8'%3E%3Cpath d='M0 4q6-6 12 0t12 0' stroke='%23ffb199' stroke-width='3' fill='none'/%3E%3C/svg%3E") repeat-x left bottom/24px 8px;font:900 clamp(34px,3.6vw,48px)/1 var(--round);color:var(--coral);letter-spacing:-1px}
 .step small{font-size:15px;color:var(--muted);font-weight:500}
 
 /* 按鈕：圓潤膠囊 */
@@ -288,6 +291,23 @@ details.fold > section,details.fold > div{padding-bottom:24px}
 .newtag{border-radius:999px;border:none;background:var(--mint-soft);color:var(--mint);padding:1px 8px}
 th{background:#fbf5ec}
 section > h2{font-size:20px}
+
+/* ===== 可愛互動 ===== */
+.cheer{font-size:15px;color:var(--coral);font-weight:700;margin-top:6px;min-height:1.4em;transition:opacity .2s}
+.prog-wrap{position:relative;margin:18px 34px 6px 0}
+.prog-wrap .progress{margin:0;height:12px}
+.roll{position:absolute;top:50%;left:0;width:34px;height:34px;margin:-17px 0 0 -17px;transition:left .5s cubic-bezier(.3,1.4,.5,1);filter:drop-shadow(0 3px 0 rgba(226,96,63,.35))}
+.roll g{transform-origin:20px 20px;transition:transform .5s ease}
+.goal{position:absolute;right:-32px;top:50%;transform:translateY(-55%);font-size:22px}
+label.ck input:checked{animation:pop .28s ease}
+@keyframes pop{50%{transform:scale(1.25)}}
+.cl-group h4{position:relative}
+.cl-group.all-done h4::after{content:"OK!";position:absolute;right:0;bottom:6px;font:900 13px/1 var(--round);color:var(--mint);
+  border:2.5px solid var(--mint);border-radius:8px;padding:4px 7px;transform:rotate(-8deg);background:#fff;animation:stamp .35s cubic-bezier(.3,1.6,.5,1)}
+.cl-group.cl-new.all-done h4::after{right:4px;top:-2px;bottom:auto}
+@keyframes stamp{0%{transform:scale(2.2) rotate(-8deg);opacity:0}100%{transform:scale(1) rotate(-8deg);opacity:1}}
+.confetti{position:fixed;top:-20px;width:10px;height:14px;border-radius:3px;z-index:99;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 </style>
 </head>
 <body>
@@ -297,17 +317,17 @@ section > h2{font-size:20px}
   <div class="eyebrow">Arduino Color Sorter</div>
   <h1>Arduino 自動色彩分檢機<br>完整接線對照</h1>
   <p>照著 01、02 往下做；需要查資料或遇到問題再看 03。</p>
-  <div class="balls" aria-hidden="true">
-    <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#ff6b6b"/><circle cx="13" cy="12" r="4" fill="#fff" opacity=".55"/><circle cx="15" cy="21" r="2" fill="#2b2833"/><circle cx="25" cy="21" r="2" fill="#2b2833"/><path d="M16 26q4 3 8 0" stroke="#2b2833" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
-    <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#34c27a"/><circle cx="13" cy="12" r="4" fill="#fff" opacity=".55"/><circle cx="15" cy="21" r="2" fill="#2b2833"/><circle cx="25" cy="21" r="2" fill="#2b2833"/><path d="M16 26q4 3 8 0" stroke="#2b2833" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
-    <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#4c7ef3"/><circle cx="13" cy="12" r="4" fill="#fff" opacity=".55"/><circle cx="15" cy="21" r="2" fill="#2b2833"/><circle cx="25" cy="21" r="2" fill="#2b2833"/><path d="M16 26q4 3 8 0" stroke="#2b2833" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+  <div class="balls" aria-hidden="true" title="紅、綠、藍球各自回家">
+    <svg viewBox="0 0 48 84"><g class="bb" style="animation-delay:0s"><circle cx="24" cy="20" r="17" fill="#ff6b6b"/><circle cx="17" cy="12" r="4.5" fill="#fff" opacity=".6"/><circle cx="18" cy="21" r="2.2" fill="#2b2833"/><circle cx="30" cy="21" r="2.2" fill="#2b2833"/><circle cx="13" cy="26" r="3" fill="#ff8fa3" opacity=".55"/><circle cx="35" cy="26" r="3" fill="#ff8fa3" opacity=".55"/><path d="M20 26q4 4 8 0" stroke="#2b2833" stroke-width="2.2" fill="none" stroke-linecap="round"/></g><path d="M6 54h36l-5 26H11z" fill="#ff6b6b"/><rect x="3" y="50" width="42" height="7" rx="3.5" fill="#e04f4f"/></svg>
+    <svg viewBox="0 0 48 84"><g class="bb" style="animation-delay:.25s"><circle cx="24" cy="20" r="17" fill="#34c27a"/><circle cx="17" cy="12" r="4.5" fill="#fff" opacity=".6"/><circle cx="18" cy="21" r="2.2" fill="#2b2833"/><circle cx="30" cy="21" r="2.2" fill="#2b2833"/><circle cx="13" cy="26" r="3" fill="#ff8fa3" opacity=".55"/><circle cx="35" cy="26" r="3" fill="#ff8fa3" opacity=".55"/><path d="M20 26q4 4 8 0" stroke="#2b2833" stroke-width="2.2" fill="none" stroke-linecap="round"/></g><path d="M6 54h36l-5 26H11z" fill="#34c27a"/><rect x="3" y="50" width="42" height="7" rx="3.5" fill="#24a363"/></svg>
+    <svg viewBox="0 0 48 84"><g class="bb" style="animation-delay:.5s"><circle cx="24" cy="20" r="17" fill="#4c7ef3"/><circle cx="17" cy="12" r="4.5" fill="#fff" opacity=".6"/><circle cx="18" cy="21" r="2.2" fill="#2b2833"/><circle cx="30" cy="21" r="2.2" fill="#2b2833"/><circle cx="13" cy="26" r="3" fill="#ff8fa3" opacity=".55"/><circle cx="35" cy="26" r="3" fill="#ff8fa3" opacity=".55"/><path d="M20 26q4 4 8 0" stroke="#2b2833" stroke-width="2.2" fill="none" stroke-linecap="round"/></g><path d="M6 54h36l-5 26H11z" fill="#4c7ef3"/><rect x="3" y="50" width="42" height="7" rx="3.5" fill="#3866d8"/></svg>
   </div>
 </header>
 
 <h2 class="step" id="step1"><span class="num">01</span> 接線清單 <small>照著接，接好一條就勾一條</small></h2>
 <div class="card checklist-card">
-  <div class="cl-top"><div id="clMsg" class="cl-msg">0 <span class="of">/ 26 已完成</span></div><button class="btn sm" id="clReset">全部取消勾選</button></div>
-  <div class="progress"><div id="clProg"></div></div>
+  <div class="cl-top"><div><div id="clMsg" class="cl-msg">0 <span class="of">/ 26 已完成</span></div><div id="clCheer" class="cheer">開始吧！一條一條來 💪</div></div><button class="btn sm" id="clReset">全部取消勾選</button></div>
+  <div class="prog-wrap"><div class="progress"><div id="clProg"></div></div><svg id="clBall" class="roll" viewBox="0 0 40 40"><g><circle cx="20" cy="20" r="18" fill="#ff7a59"/><circle cx="13" cy="12" r="4" fill="#fff" opacity=".6"/><circle cx="15" cy="21" r="2" fill="#2b2833"/><circle cx="25" cy="21" r="2" fill="#2b2833"/><path d="M16 26q4 3 8 0" stroke="#2b2833" stroke-width="2" fill="none" stroke-linecap="round"/></g></svg><span class="goal">🏁</span></div>
   <div class="cl-key">「麵包板 27d」＝ 插在麵包板第 27 排、d 欄的孔；「Arduino D2」＝ 插在 Arduino 板子上的 D2 腳位。</div>
   <div id="clNew"></div>
   <div class="cl-sub">上一堂已經接好的線（確認一下有沒有鬆掉）</div>
@@ -1191,8 +1211,25 @@ var clCard=document.querySelector(".checklist-card");
 function updCL(){
   var boxes=clCard.querySelectorAll("label.ck input"), n=0;
   boxes.forEach(function(b){ b.parentNode.classList.toggle("done",b.checked); if(b.checked) n++; });
-  document.getElementById("clProg").style.width=(n/CL_TOTAL*100)+"%";
-  document.getElementById("clMsg").innerHTML = n===CL_TOTAL ? "全部接好了！🎉" : n+' <span class="of">/ '+CL_TOTAL+' 已完成</span>';
+  var pct=n/CL_TOTAL*100;
+  document.getElementById("clProg").style.width=pct+"%";
+  var ballEl=document.getElementById("clBall"); ballEl.style.left=pct+"%"; ballEl.firstChild.style.transform="rotate("+(n*90)+"deg)";
+  document.getElementById("clMsg").innerHTML = n===CL_TOTAL ? "全部接好了！" : n+' <span class="of">/ '+CL_TOTAL+' 已完成</span>';
+  document.getElementById("clCheer").textContent = n===0 ? "開始吧！一條一條來 💪" : n===CL_TOTAL ? "太強了！可以開始測試分球囉 🎉" :
+    n>=CL_TOTAL-3 ? "最後幾條，快到終點了！" : n>=CL_TOTAL/2 ? "超過一半了，繼續加油！" : "很好，繼續下一條！";
+  clCard.querySelectorAll(".cl-group").forEach(function(g){ var bx=g.querySelectorAll("input"), all=bx.length>0;
+    bx.forEach(function(b){ if(!b.checked) all=false; }); g.classList.toggle("all-done",all); });
+  if(n===CL_TOTAL && lastN<CL_TOTAL && lastN>=0) confetti();
+  lastN=n;
+}
+var lastN=-1;
+function confetti(){
+  var cols=["#ff6b6b","#34c27a","#4c7ef3","#ffc53d","#ff7a59"];
+  for(var i=0;i<90;i++){ var c=document.createElement("div"); c.className="confetti";
+    c.style.left=Math.random()*100+"vw"; c.style.background=cols[i%cols.length];
+    if(i%3===0){ c.style.borderRadius="50%"; c.style.width=c.style.height="11px"; }
+    c.style.animationDuration=(1.8+Math.random()*1.6)+"s"; c.style.animationDelay=(Math.random()*.5)+"s";
+    document.body.appendChild(c); setTimeout(function(el){ return function(){ el.remove(); }; }(c),4200); }
 }
 clCard.addEventListener("change",updCL);
 document.getElementById("clReset").addEventListener("click",function(){ clCard.querySelectorAll("label.ck input").forEach(function(b){ b.checked=false; }); updCL(); });
