@@ -393,23 +393,6 @@ label.ck:hover .dot{animation:dotb .45s ease}
 .toast.show{transform:translate(-50%,0)}
 .toast .uhead{width:52px;animation:bjump .6s ease infinite}
 .toast b{font-size:19px;color:var(--coral)}
-
-/* ===== 接線小達人徽章 ===== */
-.badge-wrap{margin-top:36px;display:flex;justify-content:center}
-.badge{display:flex;align-items:center;gap:22px;flex-wrap:wrap;justify-content:center;background:#fffdf6;border:3px solid #ffd96b;border-radius:28px;
-  padding:22px 30px;box-shadow:0 6px 0 #ffe9a8,0 20px 40px rgba(240,165,0,.15);animation:badgein .7s cubic-bezier(.3,1.5,.5,1);position:relative;max-width:640px}
-.badge::before,.badge::after{content:"✦";position:absolute;color:#ffc53d;font-size:22px;animation:twinkle 2s ease-in-out infinite}
-.badge::before{left:16px;top:12px} .badge::after{right:18px;bottom:12px;animation-delay:1s;color:#ff7a59}
-@keyframes badgein{0%{transform:scale(.3) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}
-.medal{width:110px;flex:none;animation:sway 3s ease-in-out infinite;transform-origin:60px 0}
-@keyframes sway{50%{transform:rotate(5deg)}}
-.badge-kicker{font:800 12px/1 var(--round);letter-spacing:2px;color:#f0a500}
-.badge-title{font:900 clamp(30px,4vw,40px)/1.2 var(--round);color:var(--ink);margin:6px 0 10px;letter-spacing:2px}
-.badge-name{display:flex;align-items:center;gap:6px;font-weight:800;font-size:17px}
-.badge-name input{font:inherit;font-size:20px;font-weight:900;color:var(--coral);border:none;border-bottom:2.5px dashed #ffc53d;background:transparent;width:9em;padding:2px 4px;outline:none}
-.badge-name input:focus{border-bottom-style:solid}
-.badge-meta{font-size:13.5px;color:var(--muted);margin-top:10px}
-.badge-tip{font-size:14px;font-weight:700;color:var(--mint);margin-top:4px}
 </style>
 </head>
 <body>
@@ -427,48 +410,7 @@ label.ck:hover .dot{animation:dotb .45s ease}
   </div>
 </header>
 
-<h2 class="step" id="step1"><span class="num">01</span> 接線清單 <small>照著接，接好一條就勾一條</small></h2>
-<div class="card checklist-card">
-  <div class="cl-top"><div><div id="clMsg" class="cl-msg">0 <span class="of">/ 26 已完成</span></div></div><button class="btn sm" id="clReset">全部取消勾選</button></div>
-  <div class="buddy" id="buddy"><svg viewBox="0 0 64 70" aria-hidden="true">
-<line x1="32" y1="10" x2="32" y2="2" stroke="#2b2833" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="4" r="4" fill="#ff6b6b"/>
-<rect x="6" y="10" width="52" height="44" rx="14" fill="#16a3a8"/><rect x="10" y="14" width="44" height="36" rx="11" fill="#1fb8bd"/>
-<g class="eyes-o blink2"><circle cx="23" cy="30" r="5.5" fill="#fff"/><circle cx="41" cy="30" r="5.5" fill="#fff"/><circle cx="24" cy="31" r="3" fill="#2b2833"/><circle cx="42" cy="31" r="3" fill="#2b2833"/></g>
-<g class="eyes-h" fill="none" stroke="#2b2833" stroke-width="3" stroke-linecap="round"><path d="M18 32q5-7 10 0"/><path d="M36 32q5-7 10 0"/></g>
-<circle cx="15" cy="39" r="3.5" fill="#ff8fa3" opacity=".7"/><circle cx="49" cy="39" r="3.5" fill="#ff8fa3" opacity=".7"/>
-<path d="M27 40q5 5 10 0" stroke="#2b2833" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-<g fill="#c9a227"><rect x="16" y="54" width="4" height="9" rx="1.5"/><rect x="26" y="54" width="4" height="9" rx="1.5"/><rect x="34" y="54" width="4" height="9" rx="1.5"/><rect x="44" y="54" width="4" height="9" rx="1.5"/></g>
-</svg><div class="bubble" title="點小 U 看小提醒"><b>小 U：</b><span id="clCheer">開始吧！一條一條來 💪</span></div><span class="tap">點我看小提醒 👆</span></div>
-  <div class="prog-wrap"><div class="progress"><div id="clProg"></div></div><svg id="clBall" class="roll" viewBox="0 0 40 40"><g><circle cx="20" cy="20" r="18" fill="#ff7a59"/><circle cx="13" cy="12" r="4" fill="#fff" opacity=".6"/><circle cx="15" cy="21" r="2" fill="#2b2833"/><circle cx="25" cy="21" r="2" fill="#2b2833"/><path d="M16 26q4 3 8 0" stroke="#2b2833" stroke-width="2" fill="none" stroke-linecap="round"/></g></svg><span class="pstar" style="left:25%">★</span><span class="pstar" style="left:50%">★</span><span class="pstar" style="left:75%">★</span><span class="goal">🏁</span></div>
-  <div class="cl-key">「麵包板 27d」＝ 插在麵包板第 27 排、d 欄的孔；「Arduino D2」＝ 插在 Arduino 板子上的 D2 腳位。</div>
-  <div id="clNew"></div>
-  <div class="cl-sub">上一堂已經接好的線（確認一下有沒有鬆掉）</div>
-  <div class="cl-grid" id="clOld"></div>
-  <div class="badge-wrap" id="badge" hidden>
-    <div class="badge">
-      <svg class="medal" viewBox="0 0 120 150" aria-hidden="true">
-        <path d="M38 0h18l12 40H50z" fill="#4c7ef3"/><path d="M82 0H64L52 40h18z" fill="#ff6b6b"/>
-        <circle cx="60" cy="92" r="50" fill="#ffc53d"/><circle cx="60" cy="92" r="42" fill="#ffd96b" stroke="#f0a500" stroke-width="3" stroke-dasharray="4 5"/>
-        <rect x="34" y="70" width="52" height="40" rx="12" fill="#16a3a8"/><rect x="38" y="74" width="44" height="32" rx="9" fill="#1fb8bd"/>
-        <path d="M44 88q4-6 8 0M60 88q4-6 8 0" stroke="#2b2833" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <circle cx="42" cy="96" r="3" fill="#ff8fa3" opacity=".8"/><circle cx="72" cy="96" r="3" fill="#ff8fa3" opacity=".8"/>
-        <path d="M53 97q4 4 8 0" stroke="#2b2833" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-        <line x1="60" y1="70" x2="60" y2="62" stroke="#2b2833" stroke-width="2.5"/><circle cx="60" cy="60" r="4" fill="#ff6b6b"/>
-        <text x="22" y="62" font-size="14" fill="#fff">★</text><text x="88" y="62" font-size="14" fill="#fff">★</text>
-      </svg>
-      <div class="badge-txt">
-        <div class="badge-kicker">CERTIFIED ✦ 完成認證</div>
-        <div class="badge-title">接線小達人</div>
-        <label class="badge-name">名字：<input id="badgeName" type="text" maxlength="12" placeholder="寫上你的名字" autocomplete="off"></label>
-        <div class="badge-meta">Arduino 自動色彩分檢機・26 / 26 全部完成・<span id="badgeDate"></span></div>
-        <div class="badge-tip">📸 截圖給老師看吧！</div>
-      </div>
-    </div>
-  </div>
-  <div class="cl-final"><b>最後數一數：</b>麵包板上的跳線應該剛好 <span class="count-big" id="countTotal">12 條</span><small>（上一堂 10 條 ＋ 今天 2 條：27c、21c；LED 的腳和電阻不算）</small><br>多了或少了，回去對照上面的清單。</div>
-</div>
-
-<h2 class="step" id="step2"><span class="num">02</span> 看接線圖 <small>點按鈕只看某個元件；點圖上的腳位或孔位看用途</small></h2>
+<h2 class="step" id="step1"><span class="num">01</span> 看接線圖 <small>點按鈕只看某個元件；點圖上的腳位或孔位看用途</small></h2>
 <div class="toolbar" id="filters">
   <button class="btn active" data-f="all">全部接線</button>
   <button class="btn" data-f="tcs">TCS3200</button>
@@ -510,6 +452,26 @@ label.ck:hover .dot{animation:dotb .45s ease}
       <div class="row"><span class="wsw" style="background:#22c55e;height:12px;opacity:.6"></span>綠色光暈：🆕 本堂新增</div>
     </div></details>
   </aside>
+</div>
+
+<h2 class="step" id="step2"><span class="num">02</span> 接線清單 <small>照著接，接好一條就勾一條</small></h2>
+<div class="card checklist-card">
+  <div class="cl-top"><div><div id="clMsg" class="cl-msg">0 <span class="of">/ 26 已完成</span></div></div><button class="btn sm" id="clReset">全部取消勾選</button></div>
+  <div class="buddy" id="buddy"><svg viewBox="0 0 64 70" aria-hidden="true">
+<line x1="32" y1="10" x2="32" y2="2" stroke="#2b2833" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="4" r="4" fill="#ff6b6b"/>
+<rect x="6" y="10" width="52" height="44" rx="14" fill="#16a3a8"/><rect x="10" y="14" width="44" height="36" rx="11" fill="#1fb8bd"/>
+<g class="eyes-o blink2"><circle cx="23" cy="30" r="5.5" fill="#fff"/><circle cx="41" cy="30" r="5.5" fill="#fff"/><circle cx="24" cy="31" r="3" fill="#2b2833"/><circle cx="42" cy="31" r="3" fill="#2b2833"/></g>
+<g class="eyes-h" fill="none" stroke="#2b2833" stroke-width="3" stroke-linecap="round"><path d="M18 32q5-7 10 0"/><path d="M36 32q5-7 10 0"/></g>
+<circle cx="15" cy="39" r="3.5" fill="#ff8fa3" opacity=".7"/><circle cx="49" cy="39" r="3.5" fill="#ff8fa3" opacity=".7"/>
+<path d="M27 40q5 5 10 0" stroke="#2b2833" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<g fill="#c9a227"><rect x="16" y="54" width="4" height="9" rx="1.5"/><rect x="26" y="54" width="4" height="9" rx="1.5"/><rect x="34" y="54" width="4" height="9" rx="1.5"/><rect x="44" y="54" width="4" height="9" rx="1.5"/></g>
+</svg><div class="bubble" title="點小 U 看小提醒"><b>小 U：</b><span id="clCheer">開始吧！一條一條來 💪</span></div><span class="tap">點我看小提醒 👆</span></div>
+  <div class="prog-wrap"><div class="progress"><div id="clProg"></div></div><svg id="clBall" class="roll" viewBox="0 0 40 40"><g><circle cx="20" cy="20" r="18" fill="#ff7a59"/><circle cx="13" cy="12" r="4" fill="#fff" opacity=".6"/><circle cx="15" cy="21" r="2" fill="#2b2833"/><circle cx="25" cy="21" r="2" fill="#2b2833"/><path d="M16 26q4 3 8 0" stroke="#2b2833" stroke-width="2" fill="none" stroke-linecap="round"/></g></svg><span class="pstar" style="left:25%">★</span><span class="pstar" style="left:50%">★</span><span class="pstar" style="left:75%">★</span><span class="goal">🏁</span></div>
+  <div class="cl-key">「麵包板 27d」＝ 插在麵包板第 27 排、d 欄的孔；「Arduino D2」＝ 插在 Arduino 板子上的 D2 腳位。</div>
+  <div id="clNew"></div>
+  <div class="cl-sub">上一堂已經接好的線（確認一下有沒有鬆掉）</div>
+  <div class="cl-grid" id="clOld"></div>
+  <div class="cl-final"><b>最後數一數：</b>麵包板上的跳線應該剛好 <span class="count-big" id="countTotal">12 條</span><small>（上一堂 10 條 ＋ 今天 2 條：27c、21c；LED 的腳和電阻不算）</small><br>多了或少了，回去對照上面的清單。</div>
 </div>
 
 <h2 class="step" id="step3"><span class="num">03</span> 需要時再打開 <small>點一下標題就會展開</small></h2>
@@ -668,7 +630,7 @@ label.ck:hover .dot{animation:dotb .45s ease}
 </section>
 </details>
 
-<div id="toast" class="toast" role="status"><svg class="uhead" viewBox="0 0 64 56"><line x1="32" y1="10" x2="32" y2="2" stroke="#2b2833" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="4" r="4" fill="#ff6b6b"/><rect x="6" y="10" width="52" height="44" rx="14" fill="#16a3a8"/><rect x="10" y="14" width="44" height="36" rx="11" fill="#1fb8bd"/><circle cx="23" cy="30" r="5.5" fill="#fff"/><circle cx="41" cy="30" r="5.5" fill="#fff"/><circle cx="24" cy="31" r="3" fill="#2b2833"/><circle cx="42" cy="31" r="3" fill="#2b2833"/><circle cx="15" cy="39" r="3.5" fill="#ff8fa3" opacity=".7"/><circle cx="49" cy="39" r="3.5" fill="#ff8fa3" opacity=".7"/><path d="M27 40q5 5 10 0" stroke="#2b2833" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><div><b>全部接好了！🎉</b><br>你得到「接線小達人」徽章了！</div></div>
+<div id="toast" class="toast" role="status"><svg class="uhead" viewBox="0 0 64 56"><line x1="32" y1="10" x2="32" y2="2" stroke="#2b2833" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="4" r="4" fill="#ff6b6b"/><rect x="6" y="10" width="52" height="44" rx="14" fill="#16a3a8"/><rect x="10" y="14" width="44" height="36" rx="11" fill="#1fb8bd"/><circle cx="23" cy="30" r="5.5" fill="#fff"/><circle cx="41" cy="30" r="5.5" fill="#fff"/><circle cx="24" cy="31" r="3" fill="#2b2833"/><circle cx="42" cy="31" r="3" fill="#2b2833"/><circle cx="15" cy="39" r="3.5" fill="#ff8fa3" opacity=".7"/><circle cx="49" cy="39" r="3.5" fill="#ff8fa3" opacity=".7"/><path d="M27 40q5 5 10 0" stroke="#2b2833" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><div><b>全部接好了！🎉</b><br>接下來去測試分球吧～</div></div>
 <footer class="cute-foot" aria-hidden="true">
   <svg viewBox="0 0 360 90"><path d="M10 70H350" stroke="#e9dccb" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"/>
   <g class="r1"><circle cx="60" cy="52" r="14" fill="#ff6b6b"/><circle cx="55" cy="50" r="1.8" fill="#2b2833"/><circle cx="65" cy="50" r="1.8" fill="#2b2833"/><path d="M56 56q4 3 8 0" stroke="#2b2833" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>
@@ -1375,8 +1337,7 @@ function updCL(){
     bx.forEach(function(b){ if(!b.checked) all=false; });
     if(all && !g.classList.contains("all-done") && lastN>=0) burst(g.querySelector("h4"));
     g.classList.toggle("all-done",all); });
-  var bdg=document.getElementById("badge"); if(n===CL_TOTAL){ if(bdg.hidden){ var d=new Date(); document.getElementById("badgeDate").textContent=d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate(); } bdg.hidden=false; } else bdg.hidden=true;
-  if(n===CL_TOTAL && lastN<CL_TOTAL && lastN>=0){ setTimeout(function(){ bdg.scrollIntoView({behavior:"smooth",block:"center"}); },600); confetti(); var ts=document.getElementById("toast"); ts.classList.add("show"); setTimeout(function(){ ts.classList.remove("show"); },4200); }
+  if(n===CL_TOTAL && lastN<CL_TOTAL && lastN>=0){ confetti(); var ts=document.getElementById("toast"); ts.classList.add("show"); setTimeout(function(){ ts.classList.remove("show"); },4200); }
   lastN=n;
 }
 var lastN=-1;
@@ -1409,7 +1370,7 @@ function confetti(){
 }
 clCard.addEventListener("change",updCL);
 document.getElementById("clReset").addEventListener("click",function(){ clCard.querySelectorAll("label.ck input").forEach(function(b){ b.checked=false; }); updCL(); });
-document.getElementById("clShowNew").addEventListener("click",function(){ applyFilter("new"); document.getElementById("step2").scrollIntoView({behavior:"smooth"}); });
+document.getElementById("clShowNew").addEventListener("click",function(){ applyFilter("new"); document.getElementById("step1").scrollIntoView({behavior:"smooth"}); });
 updCL();
 
 applyFilter("all");
