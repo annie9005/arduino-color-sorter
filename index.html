@@ -204,7 +204,7 @@ footer{margin-top:24px;text-align:center;color:var(--muted);font-size:14px}
     </div>
     <div class="swipe-hint">← 左右滑動看完整接線圖 →</div>
     <div class="diagram-scroll" id="scroller">
-      <svg id="svg" viewBox="0 0 1200 815" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arduino 自動色彩分檢機接線圖"></svg>
+      <svg id="svg" viewBox="-32 0 1232 920" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arduino 自動色彩分檢機接線圖"></svg>
     </div>
   </div>
 
@@ -405,10 +405,10 @@ var C = {a:685,b:719,c:753,d:787,e:821,f:905,g:939,h:973,i:1007,j:1041};
 var LETTERS = "abcdefghij".split("");
 function RY(r){ return 150 + (r-16)*30; }
 function H(name){ var m=/^(\d+)([a-j])$/.exec(name); return [C[m[2]], RY(+m[1])]; }
-// Arduino 上排數位腳位（y=562）與下排電源腳位（y=745）
-var PINX = {AREF:70, GND2:100, D13:130, D12:160, D11:190, D10:220, D9:250, D8:280, D7:320, D6:350, D5:380, D4:410, D3:440, D2:470, D1:500, D0:530};
+// Arduino 上排數位腳位（y=562）與下排電源腳位（y=845）
+var PINX = {SCL:10, SDA:40, AREF:70, GND2:100, D13:130, D12:160, D11:190, D10:220, D9:250, D8:280, D7:320, D6:350, D5:380, D4:410, D3:440, D2:470, D1:500, D0:530};
 var PWRX = {IOREF:150, RESET:180, "3.3V":210, "5V":240, GND:270, GNDB:300, VIN:330};
-function P(k){ return PINX[k]!=null ? [PINX[k],562] : [PWRX[k],745]; }
+function P(k){ return PINX[k]!=null ? [PINX[k],562] : [PWRX[k],845]; }
 // 元件接腳
 // TCS3200 模組兩側各 5 個孔（圖中轉 90°，讓 S0/S1 靠近 D2/D3）
 var TCSP = {GND:[429,55], S0:[429,99], S1:[429,121], VCC:[429,143], OUT:[310,77], S2:[310,99], S3:[310,121]};
@@ -446,10 +446,10 @@ var WIRES = [
  {id:"s2-sig", k:"s2 new", isNew:true, color:"#ffa000", from:"Servo 2 黃／橘控制線", to:"D10",
   pts:[[SRV.s2.sig,SRVY],P("D10")]},
  // Arduino 共用電源
- {id:"p-5v", k:"power", color:"#e53935", from:"Arduino 5V", to:"27a", lab:"Arduino 5V → 27a", lx:455, ly:796,
-  pts:[P("5V"),[PWRX["5V"],796],[630,796],[630,480],H("27a")]},
- {id:"p-gnd", k:"power", color:"#212121", from:"Arduino GND", to:"21a", lab:"Arduino GND → 21a", lx:455, ly:776,
-  pts:[P("GND"),[PWRX.GND,776],[615,776],[615,300],H("21a")]},
+ {id:"p-5v", k:"power", color:"#e53935", from:"Arduino 5V", to:"27a", lab:"Arduino 5V → 27a", lx:455, ly:905,
+  pts:[P("5V"),[PWRX["5V"],905],[630,905],[630,480],H("27a")]},
+ {id:"p-gnd", k:"power", color:"#212121", from:"Arduino GND", to:"21a", lab:"Arduino GND → 21a", lx:455, ly:885,
+  pts:[P("GND"),[PWRX.GND,885],[615,885],[615,300],H("21a")]},
  // LED
  {id:"gnd2", k:"led", color:"#424242", from:"Arduino 另一個 GND", to:"21h", lab:"GND → 21h", ly:225,
   pts:[P("GND2"),[PINX.GND2,225],[C.h,225],H("21h")]},
@@ -646,35 +646,63 @@ s.push(servo("s1",20,"1","#1565c0","Servo 1","第一顆伺服馬達",SRV.s1,fals
 s.push(servo("s2",145,"2","#7b1fa2","Servo 2","第二顆伺服馬達",SRV.s2,true));
 s.push('<g data-k="s1 s2 new" data-comp="servo-plug"><text x="137" y="133" text-anchor="middle" font-size="11.5" font-weight="900" fill="#334155">◀ 母頭 ▶</text><text x="137" y="160" text-anchor="middle" font-size="11.5" font-weight="900" fill="#b45309">◀ 公公線 ▶</text></g>');
 
-// ---- Arduino UNO ----
+// ---- Arduino UNO R3（照實物配置：左邊 USB 與電源插座、上排數位腳、下排電源與類比腳、右下長晶片）----
 s.push('<g id="arduino">');
-s.push('<rect x="20" y="545" width="545" height="225" rx="14" fill="#00838f" stroke="#005f66" stroke-width="2.5"/>');
-s.push('<rect x="4" y="640" width="46" height="44" rx="4" fill="#b0bec5" stroke="#78909c"/>');
-s.push('<rect x="8" y="700" width="40" height="40" rx="4" fill="#263238"/>');
-s.push('<rect x="250" y="672" width="190" height="40" rx="4" fill="#263238"/>');
-s.push('<text x="300" y="664" text-anchor="middle" font-size="27" font-weight="900" fill="#fff">Arduino UNO</text>');
-s.push('<rect x="56" y="553" width="238" height="18" rx="3" fill="#111"/><rect x="306" y="553" width="238" height="18" rx="3" fill="#111"/>');
+s.push('<path d="M-6 545 L545 545 L565 565 L565 815 L540 875 L-6 875 Q-10 875 -10 871 L-10 549 Q-10 545 -6 545 Z" fill="#00878f" stroke="#005f66" stroke-width="2.5"/>');
+// 固定孔
+[[548,650],[548,790],[95,860]].forEach(function(h){ s.push('<circle cx="'+h[0]+'" cy="'+h[1]+'" r="8" fill="#f5f5f5" stroke="#c9a227" stroke-width="3"/>'); });
+// USB-B 接頭、重置鈕、電源插座
+s.push('<rect x="-30" y="612" width="76" height="62" rx="3" fill="#cfd8dc" stroke="#78909c" stroke-width="2"/><rect x="-24" y="624" width="40" height="38" rx="2" fill="#eceff1" stroke="#90a4ae"/><text x="8" y="688" text-anchor="middle" font-size="9" font-weight="800" fill="#e0f7fa">USB</text>');
+s.push('<rect x="54" y="616" width="22" height="22" rx="3" fill="#bdbdbd" stroke="#757575"/><circle cx="65" cy="627" r="6" fill="#8d6e63"/><text x="65" y="648" text-anchor="middle" font-size="8" font-weight="800" fill="#e0f7fa">RESET</text>');
+s.push('<rect x="-28" y="770" width="72" height="62" rx="4" fill="#212121"/><circle cx="2" cy="801" r="12" fill="#424242"/><circle cx="2" cy="801" r="4" fill="#9e9e9e"/>');
+// 小零件：USB 晶片、穩壓器、電容、晶振
+s.push('<rect x="72" y="676" width="30" height="30" rx="2" fill="#263238" transform="rotate(45 87 691)"/>');
+s.push('<rect x="62" y="772" width="26" height="20" rx="2" fill="#263238"/><rect x="58" y="770" width="34" height="5" fill="#9e9e9e"/>');
+s.push('<circle cx="70" cy="822" r="10" fill="#b0bec5" stroke="#78909c"/><circle cx="96" cy="822" r="10" fill="#b0bec5" stroke="#78909c"/>');
+s.push('<rect x="208" y="768" width="34" height="14" rx="7" fill="#cfd8dc" stroke="#90a4ae"/>');
+// ATmega328P 長晶片（28 腳）
+s.push('<rect x="262" y="754" width="262" height="44" rx="3" fill="#212121"/>');
+for(var ci=0;ci<14;ci++){ var cx=272+ci*18.2; s.push('<rect x="'+(cx-3)+'" y="749" width="6" height="6" fill="#bdbdbd"/><rect x="'+(cx-3)+'" y="797" width="6" height="6" fill="#bdbdbd"/>'); }
+s.push('<circle cx="272" cy="776" r="4" fill="#424242"/><text x="393" y="781" text-anchor="middle" font-size="12" font-weight="800" fill="#9e9e9e">ATMEGA328P</text>');
+// ICSP
+s.push('<rect x="536" y="694" width="22" height="34" rx="2" fill="#111"/>');
+[[542,701],[552,701],[542,711],[552,711],[542,721],[552,721]].forEach(function(q){ s.push('<rect x="'+(q[0]-2.5)+'" y="'+(q[1]-2.5)+'" width="5" height="5" fill="#ffd54f"/>'); });
+s.push('<text x="547" y="740" text-anchor="middle" font-size="8" font-weight="800" fill="#e0f7fa">ICSP</text>');
+// 指示燈
+[["L",612,"#ffb300"],["TX",627,"#ffb300"],["RX",642,"#ffb300"]].forEach(function(q){ s.push('<rect x="478" y="'+(q[1]-4)+'" width="10" height="7" rx="1" fill="'+q[2]+'"/><text x="473" y="'+(q[1]+3)+'" text-anchor="end" font-size="9" font-weight="800" fill="#e0f7fa">'+q[0]+'</text>'); });
+s.push('<rect x="510" y="676" width="10" height="7" rx="1" fill="#66bb6a"/><text x="505" y="683" text-anchor="end" font-size="9" font-weight="800" fill="#e0f7fa">ON</text>');
+// 標誌
+s.push('<text x="205" y="728" text-anchor="middle" font-size="40" font-weight="900" fill="#fff">∞</text><text x="205" y="745" text-anchor="middle" font-size="11" font-weight="900" fill="#fff" letter-spacing="1">ARDUINO</text>');
+s.push('<text x="330" y="738" text-anchor="middle" font-size="40" font-weight="900" fill="#fff" font-style="italic">UNO</text>');
+s.push('<text x="420" y="622" text-anchor="middle" font-size="10.5" font-weight="900" fill="#fff">DIGITAL (PWM~)</text>');
+// 上排數位腳（黑色母座）
+s.push('<rect x="-4" y="553" width="298" height="18" rx="2" fill="#111"/><rect x="306" y="553" width="238" height="18" rx="2" fill="#111"/>');
+var PRINT={SCL:"SCL",SDA:"SDA",AREF:"AREF",GND2:"GND",D13:"13",D12:"12",D11:"~11",D10:"~10",D9:"~9",D8:"8",D7:"7",D6:"~6",D5:"~5",D4:"4",D3:"~3",D2:"2",D1:"TX→1",D0:"RX←0"};
 Object.keys(PINX).forEach(function(k){
   var x=PINX[k], used=!!PIN_INFO[k];
-  s.push('<rect x="'+(x-4)+'" y="558" width="8" height="8" fill="#ffd54f"/>');
-  var lab=k==="GND2"?"GND":k;
-  s.push('<text x="'+x+'" y="589" text-anchor="middle" font-size="'+(k==="AREF"?9.5:12.5)+'" font-weight="'+(used?900:600)+'" fill="'+(used?"#fff":"#9fd6da")+'">'+lab+'</text>');
+  s.push('<rect x="'+(x-4)+'" y="558" width="8" height="8" fill="#2b2b2b" stroke="#555" stroke-width="1"/>');
+  var lab=PRINT[k]||k, small=/^(SCL|SDA|AREF|D1|D0)$/.test(k);
+  s.push('<text x="'+x+'" y="589" text-anchor="middle" font-size="'+(small?8.5:12.5)+'" font-weight="'+(used?900:600)+'" fill="'+(used?"#fff":"#9fd6da")+'">'+lab+'</text>');
 });
 var notes={GND2:"另一個",D13:"紅",D12:"黃",D11:"綠",D6:"OUT",D5:"S3",D4:"S2",D3:"S1",D2:"S0"};
 Object.keys(notes).forEach(function(k){ s.push('<text x="'+PINX[k]+'" y="604" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff59d">'+notes[k]+'</text>'); });
 // D9 / D10 特別標示
 s.push('<g data-k="s2 new" data-comp="s2"><rect x="96" y="612" width="118" height="26" rx="8" fill="#7b1fa2" stroke="#fff" stroke-width="2"/><text x="155" y="630" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">D10＝Servo 2 🆕</text><path d="M214 625 L220 625 L220 608" fill="none" stroke="#fff" stroke-width="2"/></g>');
 s.push('<g data-k="s1" data-comp="s1"><rect x="258" y="612" width="110" height="26" rx="8" fill="#1565c0" stroke="#fff" stroke-width="2"/><text x="313" y="630" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">D9＝Servo 1</text><path d="M258 625 L250 625 L250 608" fill="none" stroke="#fff" stroke-width="2"/></g>');
-s.push('<rect x="135" y="736" width="210" height="18" rx="3" fill="#111"/><rect x="365" y="736" width="180" height="18" rx="3" fill="#111"/>');
+s.push('<text x="120" y="660" font-size="11.5" font-weight="800" fill="#fff59d">板子上印的數字就是 D 腳位：~10＝D10、~9＝D9、13＝D13</text>');
+// 下排電源腳與類比腳
+s.push('<rect x="106" y="836" width="238" height="18" rx="2" fill="#111"/><rect x="366" y="836" width="178" height="18" rx="2" fill="#111"/>');
 var pl={IOREF:"IOREF",RESET:"RESET","3.3V":"3.3V","5V":"5V",GND:"GND",GNDB:"GND",VIN:"Vin"};
+s.push('<rect x="116" y="841" width="8" height="8" fill="#2b2b2b" stroke="#555"/>');
 Object.keys(PWRX).forEach(function(k){
   var x=PWRX[k], used=!!PIN_INFO[k];
-  s.push('<rect x="'+(x-4)+'" y="741" width="8" height="8" fill="#ffd54f"/>');
-  s.push('<text x="'+x+'" y="730" text-anchor="middle" font-size="'+(used?12.5:9.5)+'" font-weight="'+(used?900:600)+'" fill="'+(used?"#fff":"#9fd6da")+'">'+pl[k]+'</text>');
+  s.push('<rect x="'+(x-4)+'" y="841" width="8" height="8" fill="#2b2b2b" stroke="#555" stroke-width="1"/>');
+  s.push('<text x="'+x+'" y="830" text-anchor="middle" font-size="'+(used?12.5:9)+'" font-weight="'+(used?900:600)+'" fill="'+(used?"#fff":"#9fd6da")+'">'+pl[k]+'</text>');
 });
-s.push('<text x="240" y="715" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff59d">→27a</text>');
-s.push('<text x="270" y="715" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff59d">→21a</text>');
-["A0","A1","A2","A3","A4","A5"].forEach(function(a,i){ var x=380+i*30; s.push('<rect x="'+(x-4)+'" y="741" width="8" height="8" fill="#ffd54f"/><text x="'+x+'" y="730" text-anchor="middle" font-size="9.5" fill="#9fd6da">'+a+'</text>'); });
+s.push('<text x="165" y="814" text-anchor="middle" font-size="10.5" font-weight="900" fill="#fff">POWER</text><text x="455" y="814" text-anchor="middle" font-size="10.5" font-weight="900" fill="#fff">ANALOG IN</text>');
+s.push('<text x="240" y="814" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff59d">→27a</text>');
+s.push('<text x="270" y="814" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff59d">→21a</text>');
+["A0","A1","A2","A3","A4","A5"].forEach(function(a,i){ var x=380+i*30; s.push('<rect x="'+(x-4)+'" y="841" width="8" height="8" fill="#2b2b2b" stroke="#555"/><text x="'+x+'" y="830" text-anchor="middle" font-size="9" fill="#9fd6da">'+a+'</text>'); });
 s.push('</g>');
 
 // ---- 電阻（在溝槽旁，29g ↔ 21g）----
@@ -747,7 +775,7 @@ s.push('<circle id="selRing" class="sel-ring" cx="-50" cy="-50" r="13"/>');
 var hits=[];
 for(var r4=16;r4<=30;r4++){ LETTERS.forEach(function(L){ hits.push('<circle class="hit" data-hole="'+r4+L+'" cx="'+C[L]+'" cy="'+RY(r4)+'" r="13"><title>'+r4+L+'</title></circle>'); }); }
 Object.keys(PINX).forEach(function(k){ hits.push('<rect class="hit" data-pin="'+k+'" x="'+(PINX[k]-14)+'" y="550" width="28" height="58" rx="6"><title>'+pinName(k)+'</title></rect>'); });
-Object.keys(PWRX).forEach(function(k){ hits.push('<rect class="hit" data-pin="'+k+'" x="'+(PWRX[k]-14)+'" y="704" width="28" height="54" rx="6"><title>'+(pl[k])+'</title></rect>'); });
+Object.keys(PWRX).forEach(function(k){ hits.push('<rect class="hit" data-pin="'+k+'" x="'+(PWRX[k]-14)+'" y="804" width="28" height="56" rx="6"><title>'+(pl[k])+'</title></rect>'); });
 s.push('<g id="hits">'+hits.join("")+'</g>');
 
 var svg=document.getElementById("svg");
