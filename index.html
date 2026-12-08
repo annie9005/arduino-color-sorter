@@ -418,7 +418,8 @@ label.ck:hover .dot{animation:dotb .45s ease}
 /* ===== 座號 ===== */
 .seat{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 14px;padding:12px 16px;background:#fff;border:2px dashed #ffc9b8;border-radius:16px}
 .seat label{font-weight:800;font-size:17px;display:flex;align-items:center;gap:6px}
-.seat input{font:inherit;font-size:20px;font-weight:900;color:var(--coral);width:8em;border:none;border-bottom:2.5px solid #ffc9b8;background:transparent;padding:2px 4px;outline:none}
+.seat-t{font-weight:800;font-size:17px}
+.seat input{font:inherit;font-size:20px;font-weight:900;color:var(--coral);width:3.2em;text-align:center;border:none;border-bottom:2.5px solid #ffc9b8;background:transparent;padding:2px 4px;outline:none}
 .seat input:focus{border-bottom-color:var(--coral)}
 .seat-msg{font-size:14px;color:var(--muted);font-weight:600}
 .seat-msg.warn{color:#d9480f}
@@ -501,7 +502,7 @@ label.ck:hover .dot{animation:dotb .45s ease}
 
 <h2 class="step" id="step2"><span class="num">02</span> 接線清單 <small>照著接，接好一條就勾一條</small></h2>
 <div class="card checklist-card">
-  <div class="seat" id="seatBox" hidden><label>✏️ 先填座號：<input id="seat" type="text" inputmode="numeric" maxlength="10" placeholder="例如 106-05" autocomplete="off"></label><span id="seatMsg" class="seat-msg">填了座號，老師才看得到你的進度喔！</span></div>
+  <div class="seat" id="seatBox" hidden><span class="seat-t">✏️ 先填：</span><label>班級 <input id="cls" type="text" inputmode="numeric" maxlength="5" placeholder="106" autocomplete="off"></label><label>座號 <input id="seat" type="text" inputmode="numeric" maxlength="3" placeholder="05" autocomplete="off"></label><span id="seatMsg" class="seat-msg">填了班級和座號，老師才看得到你的進度喔！</span></div>
   <div class="cl-top"><div><div id="clMsg" class="cl-msg">0 <span class="of">/ 26 已完成</span></div></div><button class="btn sm" id="clReset">全部取消勾選</button></div>
   <div class="buddy" id="buddy"><svg viewBox="0 0 64 70" aria-hidden="true">
 <line x1="32" y1="10" x2="32" y2="2" stroke="#2b2833" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="4" r="4" fill="#ff6b6b"/>
@@ -1425,21 +1426,23 @@ clCard.addEventListener("change",updCL);
 /* ===== 勾選紀錄（送到老師的 Google 試算表）=====
    LOG_URL 留空 = 不記錄、也不顯示座號欄 */
 var LOG_URL="https://script.google.com/macros/s/AKfycbyXA5DYEd8VQk844L7goN8ePHzxMpuBE-te5Nh7bVYD7lpwmFaBEakGy1-y4j8SXyjb/exec";
-var seatIn=document.getElementById("seat"), seatMsg=document.getElementById("seatMsg");
+var clsIn=document.getElementById("cls"), seatIn=document.getElementById("seat"), seatMsg=document.getElementById("seatMsg");
+function who(){ return {cls:clsIn.value.trim(), seat:seatIn.value.trim()}; }
 function clDone(){ var n=0; clCard.querySelectorAll("label.ck input").forEach(function(b){ if(b.checked) n++; }); return n; }
 function sendLog(group,item,action,doneOverride){
-  var seat=seatIn.value.trim(); if(!LOG_URL||!seat) return;
+  var w=who(); if(!LOG_URL||!w.cls||!w.seat) return;
   try{ fetch(LOG_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},
-    body:JSON.stringify({seat:seat,group:group,item:item,action:action,done:(doneOverride!=null?doneOverride:clDone()),total:CL_TOTAL})}).catch(function(){}); }catch(e){}
+    body:JSON.stringify({cls:w.cls,seat:w.seat,group:group,item:item,action:action,done:(doneOverride!=null?doneOverride:clDone()),total:CL_TOTAL})}).catch(function(){}); }catch(e){}
 }
 if(LOG_URL){
   document.getElementById("seatBox").hidden=false;
-  try{ seatIn.value=localStorage.getItem("cs-seat")||""; }catch(e){}
-  seatIn.addEventListener("change",function(){ var s=seatIn.value.trim(); try{ localStorage.setItem("cs-seat",s); }catch(e){}
-    if(s){ seatMsg.textContent="✅ 好的，"+s+"！之後每勾一條都會記錄。"; seatMsg.classList.remove("warn"); sendLog("","","填座號"); } });
+  try{ clsIn.value=localStorage.getItem("cs-cls")||""; seatIn.value=localStorage.getItem("cs-seat")||""; }catch(e){}
+  [clsIn,seatIn].forEach(function(inp){ inp.addEventListener("change",function(){ var w=who();
+    try{ localStorage.setItem("cs-cls",w.cls); localStorage.setItem("cs-seat",w.seat); }catch(e){}
+    if(w.cls&&w.seat){ seatMsg.textContent="✅ 好的，"+w.cls+" 班 "+w.seat+" 號！之後每勾一條都會記錄。"; seatMsg.classList.remove("warn"); sendLog("","","填座號"); } }); });
   clCard.addEventListener("change",function(e){
     var b=e.target; if(!b.matches("label.ck input")) return;
-    if(!seatIn.value.trim()){ seatMsg.textContent="⚠️ 還沒填座號，這一條沒有記錄到喔！"; seatMsg.classList.add("warn"); seatIn.focus(); return; }
+    var w=who(); if(!w.cls||!w.seat){ seatMsg.textContent="⚠️ 還沒填班級和座號，這一條沒有記錄到喔！"; seatMsg.classList.add("warn"); (w.cls?seatIn:clsIn).focus(); return; }
     var g=b.closest(".cl-group").querySelector("h4"), gt=g?g.textContent.replace("在圖上只看這 3 條","").trim():"";
     sendLog(gt,b.closest("label").textContent.replace(/\s+/g," ").replace(/(麵包板|Arduino)(?=[0-9A-Z])/g,"$1 ").trim(),b.checked?"勾選":"取消");
   });
