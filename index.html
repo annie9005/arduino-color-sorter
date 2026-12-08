@@ -408,22 +408,27 @@ var PINX = {AREF:70, GND2:100, D13:130, D12:160, D11:190, D10:220, D9:250, D8:28
 var PWRX = {IOREF:150, RESET:180, "3.3V":210, "5V":240, GND:270, GNDB:300, VIN:330};
 function P(k){ return PINX[k]!=null ? [PINX[k],562] : [PWRX[k],745]; }
 // 元件接腳
-// TCS3200 模組的腳在左右兩側（圖中把模組轉 180°，讓 S0/S1 靠近 D2/D3）
-var TCSP = {VCC:[310,65], OUT:[310,90], S2:[310,115], S3:[310,140], GND:[464,65], OE:[464,90], S1:[464,115], S0:[464,140]};
+// TCS3200 模組兩側各 5 個孔（圖中轉 90°，讓 S0/S1 靠近 D2/D3）
+var TCSP = {GND:[429,55], S0:[429,99], S1:[429,121], VCC:[429,143], OUT:[310,77], S2:[310,99], S3:[310,121]};
+// 全部 10 個孔（灰色＝接線資料沒有用到）
+var TCS_PINS = [
+ {n:"GND",p:[429,55],used:true},{n:"LED",p:[429,77]},{n:"S0",p:[429,99],used:true},{n:"S1",p:[429,121],used:true},{n:"VCC",p:[429,143],used:true},
+ {n:"GND",p:[310,55]},{n:"OUT",p:[310,77],used:true},{n:"S2",p:[310,99],used:true},{n:"S3",p:[310,121],used:true},{n:"VCC",p:[310,143]}
+];
 var SRV = { s1:{brn:45, red:65, sig:85}, s2:{brn:178, red:205, sig:220} }, SRVY=152;
 
 /* ================= 接線資料（唯一來源） ================= */
 var WIRES = [
  // TCS3200
  {id:"tcs-vcc", k:"tcs power", color:"#e53935", from:"TCS3200 VCC", to:"27d", lab:"TCS VCC→27d", ly:435,
-  pts:[TCSP.VCC,[264,65],[264,435],[C.d,435],H("27d")]},
+  pts:[TCSP.VCC,[455,143],[455,435],[C.d,435],H("27d")]},
  {id:"tcs-gnd", k:"tcs power", color:"#212121", from:"TCS3200 GND", to:"21d", lab:"TCS GND→21d", lx:562, ly:255,
-  pts:[TCSP.GND,[506,65],[506,255],[C.d,255],H("21d")]},
- {id:"tcs-s0", k:"tcs", color:"#8e24aa", from:"TCS3200 S0", to:"D2", pts:[TCSP.S0,[470,140],P("D2")]},
- {id:"tcs-s1", k:"tcs", color:"#3949ab", from:"TCS3200 S1", to:"D3", pts:[TCSP.S1,[486,115],[486,192],[440,192],P("D3")]},
- {id:"tcs-s2", k:"tcs", color:"#00acc1", from:"TCS3200 S2", to:"D4", pts:[TCSP.S2,[291,115],[291,196],[410,196],P("D4")]},
- {id:"tcs-s3", k:"tcs", color:"#7cb342", from:"TCS3200 S3", to:"D5", pts:[TCSP.S3,[303,140],[303,180],[380,180],P("D5")]},
- {id:"tcs-out",k:"tcs", color:"#757575", from:"TCS3200 OUT", to:"D6", pts:[TCSP.OUT,[278,90],[278,212],[350,212],P("D6")]},
+  pts:[TCSP.GND,[506,55],[506,255],[C.d,255],H("21d")]},
+ {id:"tcs-s0", k:"tcs", color:"#8e24aa", from:"TCS3200 S0", to:"D2", pts:[TCSP.S0,[470,99],P("D2")]},
+ {id:"tcs-s1", k:"tcs", color:"#3949ab", from:"TCS3200 S1", to:"D3", pts:[TCSP.S1,[440,121],P("D3")]},
+ {id:"tcs-s2", k:"tcs", color:"#00acc1", from:"TCS3200 S2", to:"D4", pts:[TCSP.S2,[278,99],[278,196],[410,196],P("D4")]},
+ {id:"tcs-s3", k:"tcs", color:"#7cb342", from:"TCS3200 S3", to:"D5", pts:[TCSP.S3,[291,121],[291,180],[380,180],P("D5")]},
+ {id:"tcs-out",k:"tcs", color:"#757575", from:"TCS3200 OUT", to:"D6", pts:[TCSP.OUT,[264,77],[264,212],[350,212],P("D6")]},
  // Servo 1
  {id:"s1-red", k:"s1 power", color:"#e53935", from:"Servo 1 紅線", to:"27b", lab:"Servo1 紅→27b", ly:465,
   pts:[[SRV.s1.red,SRVY],[SRV.s1.red,465],[C.b,465],H("27b")]},
@@ -583,18 +588,18 @@ LETTERS.forEach(function(L){
 });
 s.push('</g>');
 
-// ---- TCS3200（腳位在左右兩側：左 VCC/OUT/S2/S3，右 GND/OE/S1/S0）----
+// ---- TCS3200：兩側各 5 個孔（一側 VCC S1 S0 LED GND，另一側 GND OUT S2 S3 VCC）----
 s.push('<g data-k="tcs" data-comp="tcs">');
-s.push('<rect x="316" y="15" width="142" height="157" rx="12" fill="#1a237e" stroke="#0d1442" stroke-width="2"/>');
-[[360,72],[414,72],[360,132],[414,132]].forEach(function(p){ s.push('<circle cx="'+p[0]+'" cy="'+p[1]+'" r="7" fill="#fffde7" stroke="#cfd8dc" stroke-width="1.5"/>'); });
-s.push('<rect x="374" y="89" width="26" height="26" rx="3" fill="#263238" stroke="#90a4ae"/><rect x="381" y="96" width="12" height="12" fill="#7986cb"/>');
-s.push('<text x="387" y="40" text-anchor="middle" font-size="17" font-weight="900" fill="#fff">TCS3200</text>');
-s.push('<text x="387" y="164" text-anchor="middle" font-size="12" font-weight="700" fill="#c5cae9">顏色感測器</text>');
-s.push('<rect x="304" y="54" width="12" height="97" rx="3" fill="#111"/><rect x="458" y="54" width="10" height="97" rx="3" fill="#111"/>');
-Object.keys(TCSP).forEach(function(n){
-  var p=TCSP[n], left=p[0]<387, off=(n==="OE");
-  s.push('<rect x="'+(p[0]-4)+'" y="'+(p[1]-4)+'" width="8" height="8" fill="#ffd54f"/>');
-  s.push('<text x="'+(left?322:452)+'" y="'+(p[1]+4)+'" text-anchor="'+(left?"start":"end")+'" font-size="11.5" font-weight="800" fill="'+(off?"#7986cb":"#fff")+'">'+n+'</text>');
+s.push('<rect x="316" y="15" width="108" height="157" rx="12" fill="#1a237e" stroke="#0d1442" stroke-width="2"/>');
+[[352,62],[388,62],[352,140],[388,140]].forEach(function(p){ s.push('<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5.5" fill="#fffde7" stroke="#cfd8dc" stroke-width="1.5"/>'); });
+s.push('<rect x="359" y="90" width="22" height="22" rx="3" fill="#263238" stroke="#90a4ae"/><rect x="365" y="96" width="10" height="10" fill="#7986cb"/>');
+s.push('<text x="370" y="38" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">TCS3200</text>');
+s.push('<text x="370" y="165" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c5cae9">顏色感測器</text>');
+s.push('<rect x="304" y="45" width="12" height="109" rx="3" fill="#111"/><rect x="424" y="45" width="10" height="109" rx="3" fill="#111"/>');
+TCS_PINS.forEach(function(q){
+  var left=q.p[0]<370;
+  s.push('<rect x="'+(q.p[0]-4)+'" y="'+(q.p[1]-4)+'" width="8" height="8" fill="'+(q.used?"#ffd54f":"#9e9e9e")+'"/>');
+  s.push('<text x="'+(left?321:419)+'" y="'+(q.p[1]+4)+'" text-anchor="'+(left?"start":"end")+'" font-size="11" font-weight="800" fill="'+(q.used?"#fff":"#7986cb")+'">'+q.n+'</text>');
 });
 s.push('</g>');
 
@@ -772,7 +777,7 @@ var FILTERS = {
       '<div class="callout blue">所以麵包板上的線數是從上一堂的 <b>10 條</b>增加成 <b>12 條</b>，而不是 13 條。</div>'; }},
   tcs:{keys:["tcs"], strips:["27-L","21-L"], html:function(){
     return '<h3>TCS3200 顏色感測器</h3><div class="sub">2 條插麵包板（27d、21d），5 條插 Arduino（D2～D6）</div>'+listWires(["tcs-vcc","tcs-gnd","tcs-s0","tcs-s1","tcs-s2","tcs-s3","tcs-out"])+
-      '<div class="callout blue">TCS3200 的腳分在<b>左右兩側</b>，不是同一排：一側 S0、S1、OE、GND，另一側 S3、S2、OUT、VCC。<br>OE 腳在接線資料中沒有使用。</div>'+
+      '<div class="callout blue">這塊 TCS3200 <b>兩側各有 5 個孔</b>：<br>一側：VCC、S1、S0、LED、GND<br>另一側：GND、OUT、S2、S3、VCC<br>灰色的孔（LED、另一個 VCC、另一個 GND）在接線資料中沒有使用。</div>'+
       '<div class="callout warn">不同廠牌的板子腳位位置可能不同，請以<b>板子上印的字</b>為準。</div>'; }},
   s1:{keys:["s1"], strips:["27-L","21-L"], html:function(){
     return '<h3 style="color:#1565c0">第一顆伺服馬達 Servo 1</h3><div class="sub">控制線接 <b>D9</b></div>'+listWires(["s1-red","s1-brn","s1-sig"]); }},
