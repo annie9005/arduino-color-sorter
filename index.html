@@ -848,10 +848,17 @@ var FILTERS = {
   led:{keys:["led"], strips:["21-R","29-R"], html:function(){
     return '<h3>三顆 LED</h3><div class="sub">⚠️ 黃色 LED 是用來代表「藍色球」。</div>'+listWires(["d13","d11","d12","gnd2"])+'<ul>'+ledLis()+'</ul>'; }},
   power:{keys:["power"], strips:["27-L","21-L"], html:function(){
+    function rowTbl(bg,bd,title,cells){
+      return '<div style="background:'+bg+';border:2px solid '+bd+';border-radius:12px;padding:8px 10px;margin:6px 0">'+
+        '<b>'+title+'</b><div style="display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px;font-size:16px">'+cells.join("")+'</div></div>';
+    }
+    function cell(h,txt,isNew){ return '<span><b>'+h+'</b> '+txt+(isNew?' 🆕':'')+'</span>'; }
     return '<h3>共用 5V／GND</h3>'+
-      '<div class="callout" style="background:#ffebee;border:2px solid #e57373"><b>第 27 排左半邊 a～e ＝ 共用 5V</b></div>'+listWires(["p-5v","s1-red","s2-red","tcs-vcc"])+
-      '<div class="callout" style="background:#eceff1;border:2px solid #90a4ae"><b>第 21 排左半邊 a～e ＝ 共用 GND</b></div>'+listWires(["p-gnd","s1-brn","s2-brn","tcs-gnd"])+
-      '<div class="callout warn">⚠️ 21h 在右半邊，和 21a～21d 不相通（它是 LED 回路的 GND）。</div>'; }}
+      '<div class="sub" style="font-size:16px;color:#1f2937">第 27 排 a～e ＝ 大家共用的 <b>5V</b><br>第 21 排 a～e ＝ 大家共用的 <b>GND</b><br>Servo 1、Servo 2、TCS3200 都從這兩排拿電。</div>'+
+      '<div class="callout warn" style="font-size:18px"><b>🔍 全部一起不動？</b><br>Servo 1、Servo 2、TCS3200 <b>全部一起</b>沒反應 → 先檢查 <b style="font-size:21px">27a</b> 和 <b style="font-size:21px">21a</b><br><span style="font-size:15px">這兩條是 Arduino 5V／GND 送電進來的線，鬆了大家都沒電。</span></div>'+
+      rowTbl("#ffebee","#e57373","第 27 排（5V）",[cell("a","Arduino 5V"),cell("b","Servo 1"),cell("c","Servo 2",true),cell("d","TCS")])+
+      rowTbl("#eceff1","#90a4ae","第 21 排（GND）",[cell("a","Arduino GND"),cell("b","Servo 1"),cell("c","Servo 2",true),cell("d","TCS")])+
+      '<div class="callout blue" style="font-size:15px">⚠️ 21h 不在這裡：它在右半邊，是 LED 回路的 GND，和 21a～21d 不相通。</div>'; }}
 };
 
 function applyFilter(f){
