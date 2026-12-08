@@ -372,6 +372,44 @@ header .s1{left:46%;top:22%} header .s2{left:58%;top:62%;color:#4c7ef3;font-size
 @keyframes mstar{to{transform:translate(var(--dx),var(--dy)) scale(.4);opacity:0}}
 details.fold > summary::before{transition:transform .25s}
 details.fold[open] > summary::before{transform:rotate(180deg)}
+
+/* ===== 第四輪可愛 ===== */
+.uhead{width:30px;height:auto;vertical-align:-6px;margin-right:8px}
+#info h3 .uhead{animation:nudge 2.2s ease-in-out infinite}
+.si{width:26px;height:26px;flex:none}
+.fi{display:inline-block;width:18px;height:18px;margin-right:6px;vertical-align:-3px}
+.fi svg{width:100%;height:100%;display:block}
+.btn.active .fi svg{filter:drop-shadow(0 0 1.5px #fff)}
+.balls svg.home .bb{animation:drop 1.2s cubic-bezier(.4,0,.3,1)}
+@keyframes drop{0%{transform:translateY(0)}30%{transform:translateY(-16px)}60%{transform:translateY(34px) scale(.75)}75%{transform:translateY(30px) scale(.8)}100%{transform:translateY(0)}}
+.homesay{position:fixed;transform:translate(-50%,-100%);background:#fff;border:2px solid #f1dfcb;border-radius:12px;padding:2px 10px;font-weight:800;font-size:13px;color:var(--coral);z-index:50;pointer-events:none;animation:say 1.3s ease forwards}
+@keyframes say{0%{opacity:0;margin-top:6px}20%{opacity:1;margin-top:0}80%{opacity:1}100%{opacity:0;margin-top:-8px}}
+label.ck{border-radius:10px;padding-left:6px;margin-left:-6px;transition:background .15s}
+label.ck:hover{background:#fff3ea}
+label.ck:hover .dot{animation:dotb .45s ease}
+@keyframes dotb{50%{transform:translateY(-4px) scale(1.15)}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);display:flex;align-items:center;gap:12px;background:#fff;border:2px solid #f1dfcb;
+  border-radius:20px;padding:12px 20px;box-shadow:0 6px 0 #f1dfcb,0 18px 40px rgba(120,90,60,.18);z-index:100;transition:transform .45s cubic-bezier(.3,1.5,.5,1);font-size:16px}
+.toast.show{transform:translate(-50%,0)}
+.toast .uhead{width:52px;animation:bjump .6s ease infinite}
+.toast b{font-size:19px;color:var(--coral)}
+
+/* ===== 接線小達人徽章 ===== */
+.badge-wrap{margin-top:36px;display:flex;justify-content:center}
+.badge{display:flex;align-items:center;gap:22px;flex-wrap:wrap;justify-content:center;background:#fffdf6;border:3px solid #ffd96b;border-radius:28px;
+  padding:22px 30px;box-shadow:0 6px 0 #ffe9a8,0 20px 40px rgba(240,165,0,.15);animation:badgein .7s cubic-bezier(.3,1.5,.5,1);position:relative;max-width:640px}
+.badge::before,.badge::after{content:"✦";position:absolute;color:#ffc53d;font-size:22px;animation:twinkle 2s ease-in-out infinite}
+.badge::before{left:16px;top:12px} .badge::after{right:18px;bottom:12px;animation-delay:1s;color:#ff7a59}
+@keyframes badgein{0%{transform:scale(.3) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}
+.medal{width:110px;flex:none;animation:sway 3s ease-in-out infinite;transform-origin:60px 0}
+@keyframes sway{50%{transform:rotate(5deg)}}
+.badge-kicker{font:800 12px/1 var(--round);letter-spacing:2px;color:#f0a500}
+.badge-title{font:900 clamp(30px,4vw,40px)/1.2 var(--round);color:var(--ink);margin:6px 0 10px;letter-spacing:2px}
+.badge-name{display:flex;align-items:center;gap:6px;font-weight:800;font-size:17px}
+.badge-name input{font:inherit;font-size:20px;font-weight:900;color:var(--coral);border:none;border-bottom:2.5px dashed #ffc53d;background:transparent;width:9em;padding:2px 4px;outline:none}
+.badge-name input:focus{border-bottom-style:solid}
+.badge-meta{font-size:13.5px;color:var(--muted);margin-top:10px}
+.badge-tip{font-size:14px;font-weight:700;color:var(--mint);margin-top:4px}
 </style>
 </head>
 <body>
@@ -406,6 +444,27 @@ details.fold[open] > summary::before{transform:rotate(180deg)}
   <div id="clNew"></div>
   <div class="cl-sub">上一堂已經接好的線（確認一下有沒有鬆掉）</div>
   <div class="cl-grid" id="clOld"></div>
+  <div class="badge-wrap" id="badge" hidden>
+    <div class="badge">
+      <svg class="medal" viewBox="0 0 120 150" aria-hidden="true">
+        <path d="M38 0h18l12 40H50z" fill="#4c7ef3"/><path d="M82 0H64L52 40h18z" fill="#ff6b6b"/>
+        <circle cx="60" cy="92" r="50" fill="#ffc53d"/><circle cx="60" cy="92" r="42" fill="#ffd96b" stroke="#f0a500" stroke-width="3" stroke-dasharray="4 5"/>
+        <rect x="34" y="70" width="52" height="40" rx="12" fill="#16a3a8"/><rect x="38" y="74" width="44" height="32" rx="9" fill="#1fb8bd"/>
+        <path d="M44 88q4-6 8 0M60 88q4-6 8 0" stroke="#2b2833" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <circle cx="42" cy="96" r="3" fill="#ff8fa3" opacity=".8"/><circle cx="72" cy="96" r="3" fill="#ff8fa3" opacity=".8"/>
+        <path d="M53 97q4 4 8 0" stroke="#2b2833" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <line x1="60" y1="70" x2="60" y2="62" stroke="#2b2833" stroke-width="2.5"/><circle cx="60" cy="60" r="4" fill="#ff6b6b"/>
+        <text x="22" y="62" font-size="14" fill="#fff">★</text><text x="88" y="62" font-size="14" fill="#fff">★</text>
+      </svg>
+      <div class="badge-txt">
+        <div class="badge-kicker">CERTIFIED ✦ 完成認證</div>
+        <div class="badge-title">接線小達人</div>
+        <label class="badge-name">名字：<input id="badgeName" type="text" maxlength="12" placeholder="寫上你的名字" autocomplete="off"></label>
+        <div class="badge-meta">Arduino 自動色彩分檢機・26 / 26 全部完成・<span id="badgeDate"></span></div>
+        <div class="badge-tip">📸 截圖給老師看吧！</div>
+      </div>
+    </div>
+  </div>
   <div class="cl-final"><b>最後數一數：</b>麵包板上的跳線應該剛好 <span class="count-big" id="countTotal">12 條</span><small>（上一堂 10 條 ＋ 今天 2 條：27c、21c；LED 的腳和電阻不算）</small><br>多了或少了，回去對照上面的清單。</div>
 </div>
 
@@ -455,7 +514,7 @@ details.fold[open] > summary::before{transform:rotate(180deg)}
 
 <h2 class="step" id="step3"><span class="num">03</span> 需要時再打開 <small>點一下標題就會展開</small></h2>
 <details class="fold teacher" id="teacher">
-<summary>完整資料：查腳位、查孔位、完整接線表<span>線數明細・連通規則・腳位查詢・孔位查詢・完整接線表・核對清單</span></summary>
+<summary><svg class="si" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1v14q-5-3-9-1z" fill="#ffb199"/><path d="M21 5q-4-2-9 1v14q5-3 9-1z" fill="#ffd2c4"/></svg>完整資料：查腳位、查孔位、完整接線表<span>線數明細・連通規則・腳位查詢・孔位查詢・完整接線表・核對清單</span></summary>
 <section id="sec-countdetail">
   <h2>麵包板線數明細</h2>
   <div class="card">
@@ -546,7 +605,7 @@ details.fold[open] > summary::before{transform:rotate(180deg)}
 </details>
 
 <!-- 除錯 -->
-<details class="fold"><summary>接線不動？先看這裡</summary>
+<details class="fold"><summary><svg class="si" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#a7e3c4"/><path d="M8 16l5-5m1-4a3 3 0 1 0 3 3" stroke="#13764c" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>接線不動？先看這裡</summary>
 <section id="sec-debug">
   <div class="card">
     <div class="debug-tabs" id="dbgTabs">
@@ -609,6 +668,7 @@ details.fold[open] > summary::before{transform:rotate(180deg)}
 </section>
 </details>
 
+<div id="toast" class="toast" role="status"><svg class="uhead" viewBox="0 0 64 56"><line x1="32" y1="10" x2="32" y2="2" stroke="#2b2833" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="4" r="4" fill="#ff6b6b"/><rect x="6" y="10" width="52" height="44" rx="14" fill="#16a3a8"/><rect x="10" y="14" width="44" height="36" rx="11" fill="#1fb8bd"/><circle cx="23" cy="30" r="5.5" fill="#fff"/><circle cx="41" cy="30" r="5.5" fill="#fff"/><circle cx="24" cy="31" r="3" fill="#2b2833"/><circle cx="42" cy="31" r="3" fill="#2b2833"/><circle cx="15" cy="39" r="3.5" fill="#ff8fa3" opacity=".7"/><circle cx="49" cy="39" r="3.5" fill="#ff8fa3" opacity=".7"/><path d="M27 40q5 5 10 0" stroke="#2b2833" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><div><b>全部接好了！🎉</b><br>你得到「接線小達人」徽章了！</div></div>
 <footer class="cute-foot" aria-hidden="true">
   <svg viewBox="0 0 360 90"><path d="M10 70H350" stroke="#e9dccb" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"/>
   <g class="r1"><circle cx="60" cy="52" r="14" fill="#ff6b6b"/><circle cx="55" cy="50" r="1.8" fill="#2b2833"/><circle cx="65" cy="50" r="1.8" fill="#2b2833"/><path d="M56 56q4 3 8 0" stroke="#2b2833" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>
@@ -1051,7 +1111,7 @@ function ledLis(){
 
 var FILTERS = {
   all:{keys:null, strips:[], html:function(){
-    return '<h3>怎麼看</h3><div style="font-size:17px">點上面的按鈕，只看一個零件的線。<br>點圖上的<b>孔位</b>或 <b>Arduino 腳位</b>，這裡會告訴你它接什麼。</div>'; }},
+    return '<h3><svg class="uhead" viewBox="0 0 64 56"><line x1="32" y1="10" x2="32" y2="2" stroke="#2b2833" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="4" r="4" fill="#ff6b6b"/><rect x="6" y="10" width="52" height="44" rx="14" fill="#16a3a8"/><rect x="10" y="14" width="44" height="36" rx="11" fill="#1fb8bd"/><circle cx="23" cy="30" r="5.5" fill="#fff"/><circle cx="41" cy="30" r="5.5" fill="#fff"/><circle cx="24" cy="31" r="3" fill="#2b2833"/><circle cx="42" cy="31" r="3" fill="#2b2833"/><circle cx="15" cy="39" r="3.5" fill="#ff8fa3" opacity=".7"/><circle cx="49" cy="39" r="3.5" fill="#ff8fa3" opacity=".7"/><path d="M27 40q5 5 10 0" stroke="#2b2833" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>怎麼看</h3><div style="font-size:17px">點上面的按鈕，只看一個零件的線。<br>點圖上的<b>孔位</b>或 <b>Arduino 腳位</b>，這裡會告訴你它接什麼。</div>'; }},
   new:{keys:["new"], strips:[], html:function(){
     return '<h3>🆕 今天只需要新增 Servo 2 的 3 條線</h3>'+
       '<ul>'+["s2-red","s2-brn","s2-sig"].map(function(id){ var w=WMAP[id]; var n={"s2-red":"紅線","s2-brn":"棕線","s2-sig":"黃／橘線"}[id];
@@ -1315,7 +1375,8 @@ function updCL(){
     bx.forEach(function(b){ if(!b.checked) all=false; });
     if(all && !g.classList.contains("all-done") && lastN>=0) burst(g.querySelector("h4"));
     g.classList.toggle("all-done",all); });
-  if(n===CL_TOTAL && lastN<CL_TOTAL && lastN>=0) confetti();
+  var bdg=document.getElementById("badge"); if(n===CL_TOTAL){ if(bdg.hidden){ var d=new Date(); document.getElementById("badgeDate").textContent=d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate(); } bdg.hidden=false; } else bdg.hidden=true;
+  if(n===CL_TOTAL && lastN<CL_TOTAL && lastN>=0){ setTimeout(function(){ bdg.scrollIntoView({behavior:"smooth",block:"center"}); },600); confetti(); var ts=document.getElementById("toast"); ts.classList.add("show"); setTimeout(function(){ ts.classList.remove("show"); },4200); }
   lastN=n;
 }
 var lastN=-1;
@@ -1324,6 +1385,14 @@ function burst(el){ var r=el.getBoundingClientRect(), cols=["#ff6b6b","#34c27a",
     s.style.left=(r.right-30)+"px"; s.style.top=(r.top+r.height/2)+"px"; s.style.color=cols[i%4];
     var a=Math.PI*2*i/10; s.style.setProperty("--dx",Math.cos(a)*48+"px"); s.style.setProperty("--dy",Math.sin(a)*48+"px");
     document.body.appendChild(s); setTimeout(function(e){return function(){e.remove();};}(s),800); } }
+var FICON={all:'<svg viewBox="0 0 24 24"><circle cx="6" cy="14" r="4.5" fill="#ff6b6b"/><circle cx="12" cy="8" r="4.5" fill="#34c27a"/><circle cx="18" cy="14" r="4.5" fill="#4c7ef3"/></svg>',
+  tcs:CL_ICON.TCS, s1:CL_ICON.SV, s2:CL_ICON.SV, led:CL_ICON.LED("#ff5a5a"), power:CL_ICON.PW};
+document.querySelectorAll("#filters [data-f]").forEach(function(b){ var ic=FICON[b.getAttribute("data-f")]; if(ic) b.insertAdjacentHTML("afterbegin",'<span class="fi">'+ic+'</span>'); });
+document.querySelectorAll(".balls svg").forEach(function(s){ s.addEventListener("click",function(){
+  if(s.classList.contains("home")) return; s.classList.add("home");
+  var r=s.getBoundingClientRect(), f=document.createElement("span"); f.className="homesay"; f.textContent="回家囉！";
+  f.style.left=(r.left+r.width/2)+"px"; f.style.top=(r.top-6)+"px"; document.body.appendChild(f);
+  setTimeout(function(){ s.classList.remove("home"); f.remove(); },1300); }); });
 var TIPS=["LED 長腳是正極（＋），短腳是負極（－）喔！","麵包板中間有一條溝槽，左右兩邊不相通！","插線、拔線之前，先把 USB 拔掉比較安全～",
   "伺服馬達：棕線 GND、紅線 5V、黃／橘線是控制線。","黃色 LED 代表「藍色球」喔！","最後數一數：麵包板上應該剛好 12 條跳線。"], tipI=0, tipT=null;
 document.getElementById("buddy").addEventListener("click",function(){
