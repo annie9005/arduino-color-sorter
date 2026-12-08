@@ -139,10 +139,9 @@ details.settings{position:relative}
 details.settings summary{list-style:none;cursor:pointer;font-weight:700;font-size:15px;border:2px solid #cbd5e1;border-radius:12px;padding:8px 12px;background:#fff;min-height:44px;display:flex;align-items:center}
 details.settings summary::-webkit-details-marker{display:none}
 details.settings > div{position:absolute;right:0;top:50px;z-index:5;background:#fff;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.15);padding:8px;display:flex;flex-direction:column;gap:6px;white-space:nowrap}
-details.teacher{margin-top:22px;background:#fff;border-radius:18px;border:2px dashed #cbd5e1;padding:6px 14px}
+details.teacher{margin-top:10px}
 details.teacher > summary{cursor:pointer;font-size:20px;font-weight:900;padding:10px 0}
 details.teacher > summary span{display:block;font-size:14px;font-weight:600;color:var(--muted)}
-details.teacher[open]{background:transparent}
 details.legend-d{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
 details.legend-d summary{cursor:pointer;font-weight:800;font-size:15px;color:#334155}
 .checklist-card{border:3px solid #16a34a}
@@ -198,7 +197,7 @@ footer{margin-top:24px;text-align:center;color:var(--muted);font-size:14px}
 <header>
   <div>
     <h1>🎨 Arduino 自動色彩分檢機｜完整接線對照</h1>
-    <p>照著 ① ② ③ 往下做就好。</p>
+    <p>照著 ① ② 往下做；需要查資料或遇到問題再看 ③。</p>
   </div>
 </header>
 
@@ -257,73 +256,9 @@ footer{margin-top:24px;text-align:center;color:var(--muted);font-size:14px}
   </aside>
 </div>
 
-<h2 class="step" id="step3"><span class="num">③</span> 檢查與除錯</h2>
-<!-- 除錯 -->
-<details class="fold"><summary>🛠️ 接線不動？先看這裡</summary>
-<section id="sec-debug">
-  <div class="card">
-    <div class="debug-tabs" id="dbgTabs">
-      <button class="btn s1 active" data-d="s1">Servo 1 不動</button>
-      <button class="btn s2" data-d="s2">Servo 2 不動</button>
-      <button class="btn" data-d="tcs">TCS3200 沒反應</button>
-      <button class="btn" data-d="led">LED 不亮</button>
-    </div>
-
-    <div class="dbg show" id="dbg-s1">
-      <div class="big">Servo 1（第一顆伺服馬達）不動，先檢查：</div>
-      <ol>
-        <li><label><input type="checkbox"> <b>27b</b>：紅線（5V）</label></li>
-        <li><label><input type="checkbox"> <b>21b</b>：棕線（GND）</label></li>
-        <li><label><input type="checkbox"> <b>D9</b>：黃／橘控制線（插 Arduino）</label></li>
-      </ol>
-      <div class="callout blue" style="font-size:15px">🔌 小提醒：這三條是從 Servo 的<b>母頭</b>接出來的<b>公公線</b>，也看一下公頭有沒有插緊母頭。</div>
-      <div class="callout warn" style="font-size:15px">⚠️ 如果 Servo 1、Servo 2 同時出現抖動、不轉，或 Arduino 重新啟動，可能是供電不足，請先停止測試並舉手請老師協助。</div>
-      <button class="btn sm" data-more="s1">三條線都正確，但還是不動 ▸</button>
-      <div class="more hidden" id="more-s1"></div>
-    </div>
-
-    <div class="dbg" id="dbg-s2">
-      <div class="big">Servo 2（第二顆伺服馬達）🆕 不動，先檢查：</div>
-      <ol>
-        <li><label><input type="checkbox"> <b>27c</b>：紅線（5V）🆕</label></li>
-        <li><label><input type="checkbox"> <b>21c</b>：棕線（GND）🆕</label></li>
-        <li><label><input type="checkbox"> <b>D10</b>：黃／橘控制線（插 Arduino）🆕</label></li>
-      </ol>
-      <div class="callout blue" style="font-size:15px">🔌 小提醒：這三條是從 Servo 的<b>母頭</b>接出來的<b>公公線</b>，也看一下公頭有沒有插緊母頭。</div>
-      <div class="callout warn" style="font-size:15px">⚠️ 如果 Servo 1、Servo 2 同時出現抖動、不轉，或 Arduino 重新啟動，可能是供電不足，請先停止測試並舉手請老師協助。</div>
-      <button class="btn sm" data-more="s2">三條線都正確，但還是不動 ▸</button>
-      <div class="more hidden" id="more-s2"></div>
-    </div>
-
-    <div class="dbg" id="dbg-tcs">
-      <div class="big">TCS3200 顏色感測器沒反應，先檢查：</div>
-      <ol>
-        <li><label><input type="checkbox"> <b>27d</b>：VCC</label></li>
-        <li><label><input type="checkbox"> <b>21d</b>：GND</label></li>
-        <li><label><input type="checkbox"> <b>D2</b>：S0</label></li>
-        <li><label><input type="checkbox"> <b>D3</b>：S1</label></li>
-        <li><label><input type="checkbox"> <b>D4</b>：S2</label></li>
-        <li><label><input type="checkbox"> <b>D5</b>：S3</label></li>
-        <li><label><input type="checkbox"> <b>D6</b>：OUT</label></li>
-      </ol>
-    </div>
-
-    <div class="dbg" id="dbg-led">
-      <div class="big">LED 不亮，檢查：</div>
-      <ol>
-        <li><label><input type="checkbox"> <b>D13／D11／D12</b>：紅 → 30g、綠 → 28g、黃 → 26g</label></li>
-        <li><label><input type="checkbox"> <b>LED 長短腳</b>：LED 長腳分別插在 30j、28i、26h；對應的 Arduino 控制線分別是 D13→30g、D11→28g、D12→26g。三顆 LED 的短腳都插在第 29 排右半邊，分別是 29j、29i、29h。</label></li>
-        <li><label><input type="checkbox"> <b>第 29 排</b>：三顆 LED 短腳都在 29 排右半邊</label></li>
-        <li><label><input type="checkbox"> <b>限流電阻</b>：29g ↔ 21g</label></li>
-        <li><label><input type="checkbox"> <b>21h GND</b>：Arduino 另一個 GND 接 21h</label></li>
-      </ol>
-    </div>
-  </div>
-</section>
-</details>
-
-<details class="teacher" id="teacher">
-<summary>📋 完整資料（老師用）<span>線數明細・連通規則・腳位查詢・孔位查詢・完整接線表・核對清單</span></summary>
+<h2 class="step" id="step3"><span class="num">③</span> 需要時再打開 <small>點一下標題就會展開</small></h2>
+<details class="fold teacher" id="teacher">
+<summary>📋 完整資料：查腳位、查孔位、完整接線表<span>線數明細・連通規則・腳位查詢・孔位查詢・完整接線表・核對清單</span></summary>
 <section id="sec-countdetail">
   <h2>🔢 麵包板線數明細</h2>
   <div class="card">
@@ -412,6 +347,71 @@ footer{margin-top:24px;text-align:center;color:var(--muted);font-size:14px}
   </div>
 </section>
 </details>
+
+<!-- 除錯 -->
+<details class="fold"><summary>🛠️ 接線不動？先看這裡</summary>
+<section id="sec-debug">
+  <div class="card">
+    <div class="debug-tabs" id="dbgTabs">
+      <button class="btn s1 active" data-d="s1">Servo 1 不動</button>
+      <button class="btn s2" data-d="s2">Servo 2 不動</button>
+      <button class="btn" data-d="tcs">TCS3200 沒反應</button>
+      <button class="btn" data-d="led">LED 不亮</button>
+    </div>
+
+    <div class="dbg show" id="dbg-s1">
+      <div class="big">Servo 1（第一顆伺服馬達）不動，先檢查：</div>
+      <ol>
+        <li><label><input type="checkbox"> <b>27b</b>：紅線（5V）</label></li>
+        <li><label><input type="checkbox"> <b>21b</b>：棕線（GND）</label></li>
+        <li><label><input type="checkbox"> <b>D9</b>：黃／橘控制線（插 Arduino）</label></li>
+      </ol>
+      <div class="callout blue" style="font-size:15px">🔌 小提醒：這三條是從 Servo 的<b>母頭</b>接出來的<b>公公線</b>，也看一下公頭有沒有插緊母頭。</div>
+      <div class="callout warn" style="font-size:15px">⚠️ 如果 Servo 1、Servo 2 同時出現抖動、不轉，或 Arduino 重新啟動，可能是供電不足，請先停止測試並舉手請老師協助。</div>
+      <button class="btn sm" data-more="s1">三條線都正確，但還是不動 ▸</button>
+      <div class="more hidden" id="more-s1"></div>
+    </div>
+
+    <div class="dbg" id="dbg-s2">
+      <div class="big">Servo 2（第二顆伺服馬達）🆕 不動，先檢查：</div>
+      <ol>
+        <li><label><input type="checkbox"> <b>27c</b>：紅線（5V）🆕</label></li>
+        <li><label><input type="checkbox"> <b>21c</b>：棕線（GND）🆕</label></li>
+        <li><label><input type="checkbox"> <b>D10</b>：黃／橘控制線（插 Arduino）🆕</label></li>
+      </ol>
+      <div class="callout blue" style="font-size:15px">🔌 小提醒：這三條是從 Servo 的<b>母頭</b>接出來的<b>公公線</b>，也看一下公頭有沒有插緊母頭。</div>
+      <div class="callout warn" style="font-size:15px">⚠️ 如果 Servo 1、Servo 2 同時出現抖動、不轉，或 Arduino 重新啟動，可能是供電不足，請先停止測試並舉手請老師協助。</div>
+      <button class="btn sm" data-more="s2">三條線都正確，但還是不動 ▸</button>
+      <div class="more hidden" id="more-s2"></div>
+    </div>
+
+    <div class="dbg" id="dbg-tcs">
+      <div class="big">TCS3200 顏色感測器沒反應，先檢查：</div>
+      <ol>
+        <li><label><input type="checkbox"> <b>27d</b>：VCC</label></li>
+        <li><label><input type="checkbox"> <b>21d</b>：GND</label></li>
+        <li><label><input type="checkbox"> <b>D2</b>：S0</label></li>
+        <li><label><input type="checkbox"> <b>D3</b>：S1</label></li>
+        <li><label><input type="checkbox"> <b>D4</b>：S2</label></li>
+        <li><label><input type="checkbox"> <b>D5</b>：S3</label></li>
+        <li><label><input type="checkbox"> <b>D6</b>：OUT</label></li>
+      </ol>
+    </div>
+
+    <div class="dbg" id="dbg-led">
+      <div class="big">LED 不亮，檢查：</div>
+      <ol>
+        <li><label><input type="checkbox"> <b>D13／D11／D12</b>：紅 → 30g、綠 → 28g、黃 → 26g</label></li>
+        <li><label><input type="checkbox"> <b>LED 長短腳</b>：LED 長腳分別插在 30j、28i、26h；對應的 Arduino 控制線分別是 D13→30g、D11→28g、D12→26g。三顆 LED 的短腳都插在第 29 排右半邊，分別是 29j、29i、29h。</label></li>
+        <li><label><input type="checkbox"> <b>第 29 排</b>：三顆 LED 短腳都在 29 排右半邊</label></li>
+        <li><label><input type="checkbox"> <b>限流電阻</b>：29g ↔ 21g</label></li>
+        <li><label><input type="checkbox"> <b>21h GND</b>：Arduino 另一個 GND 接 21h</label></li>
+      </ol>
+    </div>
+  </div>
+</section>
+</details>
+
 
 </div>
 
