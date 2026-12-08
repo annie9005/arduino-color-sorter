@@ -393,6 +393,27 @@ label.ck:hover .dot{animation:dotb .45s ease}
 .toast.show{transform:translate(-50%,0)}
 .toast .uhead{width:52px;animation:bjump .6s ease infinite}
 .toast b{font-size:19px;color:var(--coral)}
+
+/* ===== 本堂新進度：Servo 2 ===== */
+.hero-new{position:relative;display:flex;align-items:center;gap:clamp(16px,3vw,36px);margin:8px 0 8px;padding:34px clamp(18px,3vw,36px) 26px;
+  background:linear-gradient(135deg,#e3f6ec,#eef4ff);border:3px solid #9edcbb;border-radius:28px;box-shadow:0 6px 0 #bfe8d2}
+.sticker.big{font-size:15px;padding:9px 16px;top:-18px;left:24px}
+.hn-art svg{width:clamp(90px,12vw,140px);height:auto;display:block;animation:sway 3s ease-in-out infinite}
+.hn-arm{transform-origin:38px 50px;animation:arm 2.4s ease-in-out infinite}
+@keyframes arm{0%,100%{transform:rotate(-35deg)}50%{transform:rotate(35deg)}}
+.hn-kicker{font:800 13px/1 var(--round);letter-spacing:2px;color:#13764c}
+.hn-title{margin:8px 0 6px;font-size:clamp(24px,3vw,34px);line-height:1.25}
+.hn-title em{font-style:normal;color:#13764c;background:linear-gradient(transparent 62%,#bff0d4 62%);padding:0 2px}
+.hn-sub{margin:0 0 10px;color:#3d4a44;font-size:16px}
+.hn-wires{display:flex;flex-wrap:wrap;gap:8px 12px}
+.hn-w{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid #cdeedc;border-radius:999px;padding:6px 14px;font-size:17px;font-weight:600}
+.hn-w b{font-size:19px}
+.hn-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+#hnShow{background:var(--mint);color:#fff;border-color:var(--mint);box-shadow:0 3px 0 #13764c}
+@media (max-width:640px){.hero-new{flex-direction:column;align-items:flex-start}.hn-art{align-self:center}}
+.btn.hot{position:relative;box-shadow:0 0 0 0 rgba(34,160,107,.5);animation:hot 2s ease-out infinite}
+@keyframes hot{0%{box-shadow:0 0 0 0 rgba(34,160,107,.5)}70%,100%{box-shadow:0 0 0 10px rgba(34,160,107,0)}}
+.ping{position:absolute;top:-11px;right:-8px;background:var(--coral);color:#fff;font:800 10.5px/1 var(--round);padding:4px 7px;border-radius:999px;transform:rotate(6deg)}
 </style>
 </head>
 <body>
@@ -410,12 +431,28 @@ label.ck:hover .dot{animation:dotb .45s ease}
   </div>
 </header>
 
+<section class="hero-new" aria-label="本堂新進度">
+  <span class="sticker big">本堂新進度 ✦ NEW</span>
+  <div class="hn-art" aria-hidden="true">
+    <svg viewBox="0 0 120 90"><rect x="10" y="26" width="84" height="48" rx="12" fill="#4c7ef3"/><rect x="16" y="32" width="72" height="36" rx="8" fill="#6b95f7"/>
+    <circle cx="38" cy="50" r="14" fill="#fff"/><rect x="33" y="10" width="10" height="34" rx="5" fill="#fff" stroke="#3866d8" stroke-width="3" class="hn-arm"/>
+    <circle cx="38" cy="50" r="5" fill="#3866d8"/><text x="72" y="60" font-size="26" font-weight="900" fill="#fff" text-anchor="middle" font-family="Arial Rounded MT Bold,Arial">2</text><text x="72" y="86" font-size="11" font-weight="800" fill="#3866d8" text-anchor="middle" font-family="Arial">SG90</text></svg>
+  </div>
+  <div class="hn-body">
+    <div class="hn-kicker">這堂課要做的事</div>
+    <h2 class="hn-title">接上<em>第二顆伺服馬達 Servo 2</em></h2>
+    <p class="hn-sub">上一堂接好的線都不用動，今天只要多接 <b>3 條線</b>：</p>
+    <div class="hn-wires" id="hnWires"></div>
+    <div class="hn-btns"><button class="btn new" id="hnShow">在圖上只看這 3 條</button><button class="btn" id="hnList">去清單打勾 ↓</button></div>
+  </div>
+</section>
+
 <h2 class="step" id="step1"><span class="num">01</span> 看接線圖 <small>點按鈕只看某個元件；點圖上的腳位或孔位看用途</small></h2>
 <div class="toolbar" id="filters">
   <button class="btn active" data-f="all">全部接線</button>
   <button class="btn" data-f="tcs">TCS3200</button>
   <button class="btn s1" data-f="s1">Servo 1</button>
-  <button class="btn s2" data-f="s2">Servo 2 🆕</button>
+  <button class="btn s2 hot" data-f="s2">Servo 2 🆕<span class="ping">本堂新增</span></button>
   <button class="btn" data-f="led">LED</button>
   <button class="btn" data-f="power">共用 5V／GND</button>
   <span class="sep"></span>
@@ -1354,6 +1391,12 @@ document.querySelectorAll(".balls svg").forEach(function(s){ s.addEventListener(
   var r=s.getBoundingClientRect(), f=document.createElement("span"); f.className="homesay"; f.textContent="回家囉！";
   f.style.left=(r.left+r.width/2)+"px"; f.style.top=(r.top-6)+"px"; document.body.appendChild(f);
   setTimeout(function(){ s.classList.remove("home"); f.remove(); },1300); }); });
+(function(){ var hw=document.getElementById("hnWires"); if(!hw) return;
+  hw.innerHTML=[["s2-red","紅線"],["s2-brn","棕線"],["s2-sig","黃／橘控制線"]].map(function(x){ var w=WMAP[x[0]];
+    return '<div class="hn-w"><span class="dot" style="background:'+w.color+'"></span>'+x[1]+' → '+tgHtml(w.to)+'</div>'; }).join("");
+  document.getElementById("hnShow").addEventListener("click",function(){ applyFilter("new"); document.getElementById("step1").scrollIntoView({behavior:"smooth"}); });
+  document.getElementById("hnList").addEventListener("click",function(){ document.querySelector(".cl-new").scrollIntoView({behavior:"smooth",block:"center"}); });
+})();
 var TIPS=["LED 長腳是正極（＋），短腳是負極（－）喔！","麵包板中間有一條溝槽，左右兩邊不相通！","插線、拔線之前，先把 USB 拔掉比較安全～",
   "伺服馬達：棕線 GND、紅線 5V、黃／橘線是控制線。","黃色 LED 代表「藍色球」喔！","最後數一數：麵包板上應該剛好 12 條跳線。"], tipI=0, tipT=null;
 document.getElementById("buddy").addEventListener("click",function(){
