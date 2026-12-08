@@ -132,6 +132,19 @@ tr.newrow td{background:#f0fdf4}
 .verify.pass{background:#ecfdf5;border:2px solid #10b981}
 .verify.fail{background:#fef2f2;border:2px solid #ef4444}
 .checklist td:last-child{font-weight:800}
+.step{font-size:clamp(20px,2vw,25px);margin:18px 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.step .num{display:inline-flex;width:36px;height:36px;border-radius:50%;background:#1e293b;color:#fff;align-items:center;justify-content:center;font-size:20px}
+.step small{font-size:15px;color:var(--muted);font-weight:600}
+details.settings{position:relative}
+details.settings summary{list-style:none;cursor:pointer;font-weight:700;font-size:15px;border:2px solid #cbd5e1;border-radius:12px;padding:8px 12px;background:#fff;min-height:44px;display:flex;align-items:center}
+details.settings summary::-webkit-details-marker{display:none}
+details.settings > div{position:absolute;right:0;top:50px;z-index:5;background:#fff;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.15);padding:8px;display:flex;flex-direction:column;gap:6px;white-space:nowrap}
+details.teacher{margin-top:22px;background:#fff;border-radius:18px;border:2px dashed #cbd5e1;padding:6px 14px}
+details.teacher > summary{cursor:pointer;font-size:20px;font-weight:900;padding:10px 0}
+details.teacher > summary span{display:block;font-size:14px;font-weight:600;color:var(--muted)}
+details.teacher[open]{background:transparent}
+details.legend-d{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
+details.legend-d summary{cursor:pointer;font-weight:800;font-size:15px;color:#334155}
 footer{margin-top:24px;text-align:center;color:var(--muted);font-size:14px}
 
 /* ===== SVG ===== */
@@ -160,18 +173,11 @@ footer{margin-top:24px;text-align:center;color:var(--muted);font-size:14px}
 <header>
   <div>
     <h1>🎨 Arduino 自動色彩分檢機｜完整接線對照</h1>
-    <p>點按鈕看某個元件的線，點 Arduino 腳位或麵包板孔位看用途。手機可左右滑動看圖。</p>
+    <p>照著 ① ② ③ 往下做就好。</p>
   </div>
-  <nav class="jump">
-    <a href="#sec-count">線數檢查</a>
-    <a href="#sec-rule">連通規則</a>
-    <a href="#sec-pin">腳位查詢</a>
-    <a href="#sec-hole">孔位查詢</a>
-    <a href="#sec-table">完整接線表</a>
-    <a href="#sec-debug">除錯</a>
-  </nav>
 </header>
 
+<h2 class="step"><span class="num">①</span> 今天要做什麼</h2>
 <div class="newbar">
   <div class="title">🆕 本堂新增 3 條線</div>
   <div class="chips">
@@ -182,25 +188,25 @@ footer{margin-top:24px;text-align:center;color:var(--muted);font-size:14px}
   <button class="btn big-new" id="btnOnlyNew">🆕 只看今天新增接線</button>
 </div>
 
+<h2 class="step" id="step2"><span class="num">②</span> 對照接線圖 <small>點按鈕只看某個元件；點圖上的腳位或孔位看用途</small></h2>
 <div class="toolbar" id="filters">
   <button class="btn active" data-f="all">全部接線</button>
-  <button class="btn new" data-f="new">🆕 本堂新增</button>
   <button class="btn" data-f="tcs">TCS3200</button>
   <button class="btn s1" data-f="s1">Servo 1</button>
   <button class="btn s2" data-f="s2">Servo 2 🆕</button>
   <button class="btn" data-f="led">LED</button>
   <button class="btn" data-f="power">共用 5V／GND</button>
   <span class="sep"></span>
+  <details class="settings"><summary>⚙️ 顯示設定</summary><div>
   <label class="toggle"><input type="checkbox" id="tgConn" checked>顯示連通規則</label>
-  <label class="toggle"><input type="checkbox" id="tgLbl" checked>顯示孔位標籤</label>
+  <label class="toggle"><input type="checkbox" id="tgLbl" checked>顯示孔位標籤</label></div></details>
 </div>
 
 <div class="main">
   <div class="card diagram-card">
     <div class="zoombar">
-      <button class="btn sm" data-zoom="-1">－ 縮小</button>
-      <button class="btn sm" data-zoom="0">原尺寸</button>
-      <button class="btn sm" data-zoom="1">＋ 放大</button>
+      <button class="btn sm" data-zoom="-1" aria-label="縮小">－</button>
+      <button class="btn sm" data-zoom="1" aria-label="放大">＋</button>
     </div>
     <div class="swipe-hint">← 左右滑動看完整接線圖 →</div>
     <div class="diagram-scroll" id="scroller">
@@ -210,7 +216,7 @@ footer{margin-top:24px;text-align:center;color:var(--muted);font-size:14px}
 
   <aside class="card side">
     <div id="info"></div>
-    <div class="legend">
+    <details class="legend-d"><summary>🎨 圖例：顏色代表什麼</summary><div class="legend">
       <h4>麵包板顏色帶（同一條色帶 = 相通）</h4>
       <div class="row"><span class="sw" style="background:#ffcdd2"></span>第 27 排 a～e：共用 5V</div>
       <div class="row"><span class="sw" style="background:#cfd8dc"></span>第 21 排 a～e：共用 GND</div>
@@ -222,30 +228,95 @@ footer{margin-top:24px;text-align:center;color:var(--muted);font-size:14px}
       <div class="row"><span class="wsw" style="background:#ef6c00"></span>橘：Servo 1 控制線（D9）</div>
       <div class="row"><span class="wsw" style="background:#ffa000"></span>黃橘：Servo 2 控制線（D10）</div>
       <div class="row"><span class="wsw" style="background:#22c55e;height:12px;opacity:.6"></span>綠色光暈：🆕 本堂新增</div>
-    </div>
+    </div></details>
   </aside>
 </div>
 
+<h2 class="step" id="step3"><span class="num">③</span> 檢查與除錯</h2>
 <!-- 線數檢查 -->
 <section id="sec-count">
-  <h2>🔢 麵包板線數快速檢查</h2>
-  <div class="grid2">
-    <div class="card">
-      <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
-        <div><div style="color:var(--muted);font-weight:700">麵包板上總共</div><div class="count-big" id="countTotal">12 條</div></div>
-        <div class="callout blue" style="flex:1;min-width:220px;margin:0">上一堂 <b>10 條</b> ＋ 今天 <b>2 條</b>（27c、21c）＝ <b>12 條</b><br>
-        D10 直接插 Arduino，<b>不算</b>麵包板的線，所以不是 13 條。</div>
-      </div>
-      <div id="countBars" style="margin-top:12px"></div>
-      <div class="callout warn" style="font-size:15px"><b>不算進去的：</b>LED 的腳、電阻、TCS3200 的 D2～D6 訊號線、Servo 1 的 D9、Servo 2 的 D10。</div>
+  <h2>🔢 麵包板線數檢查</h2>
+  <div class="card">
+    <div style="font-size:19px;font-weight:800">麵包板上應該有 <span class="count-big" id="countTotal" style="font-size:34px">12 條</span>　<span style="font-size:15px;color:var(--muted);font-weight:600">上一堂 10 條 ＋ 今天 2 條（27c、21c）</span></div>
+    <b style="font-size:17px;display:block;margin-top:8px">插好一個就勾一個：</b>
+    <div class="checkholes" id="checkHoles"></div>
+    <div class="progress"><div id="checkProg"></div></div>
+    <div id="checkMsg" style="margin-top:6px;font-weight:800">已確認 0 / 12</div>
+    <button class="btn sm" id="checkReset" style="margin-top:8px">全部取消勾選</button>
+  </div>
+</section>
+
+<!-- 除錯 -->
+<section id="sec-debug">
+  <h2>🛠️ 接線不動？先看這裡</h2>
+  <div class="card">
+    <div class="debug-tabs" id="dbgTabs">
+      <button class="btn s1 active" data-d="s1">Servo 1 不動</button>
+      <button class="btn s2" data-d="s2">Servo 2 不動</button>
+      <button class="btn" data-d="tcs">TCS3200 沒反應</button>
+      <button class="btn" data-d="led">LED 不亮</button>
     </div>
-    <div class="card">
-      <b style="font-size:18px">✅ 動手核對：插好一個就勾一個</b>
-      <div class="checkholes" id="checkHoles"></div>
-      <div class="progress"><div id="checkProg"></div></div>
-      <div id="checkMsg" style="margin-top:6px;font-weight:800">已確認 0 / 12</div>
-      <button class="btn sm" id="checkReset" style="margin-top:8px">全部取消勾選</button>
+
+    <div class="dbg show" id="dbg-s1">
+      <div class="big">Servo 1（第一顆伺服馬達）不動，先檢查：</div>
+      <ol>
+        <li><label><input type="checkbox"> <b>27b</b>：紅線（5V）</label></li>
+        <li><label><input type="checkbox"> <b>21b</b>：棕線（GND）</label></li>
+        <li><label><input type="checkbox"> <b>D9</b>：黃／橘控制線（插 Arduino）</label></li>
+      </ol>
+      <div class="callout blue" style="font-size:15px">🔌 小提醒：這三條是從 Servo 的<b>母頭</b>接出來的<b>公公線</b>，也看一下公頭有沒有插緊母頭。</div>
+      <div class="callout warn" style="font-size:15px">⚠️ 如果 Servo 1、Servo 2 同時出現抖動、不轉，或 Arduino 重新啟動，可能是供電不足，請先停止測試並舉手請老師協助。</div>
+      <button class="btn sm" data-more="s1">三條線都正確，但還是不動 ▸</button>
+      <div class="more hidden" id="more-s1"></div>
     </div>
+
+    <div class="dbg" id="dbg-s2">
+      <div class="big">Servo 2（第二顆伺服馬達）🆕 不動，先檢查：</div>
+      <ol>
+        <li><label><input type="checkbox"> <b>27c</b>：紅線（5V）🆕</label></li>
+        <li><label><input type="checkbox"> <b>21c</b>：棕線（GND）🆕</label></li>
+        <li><label><input type="checkbox"> <b>D10</b>：黃／橘控制線（插 Arduino）🆕</label></li>
+      </ol>
+      <div class="callout blue" style="font-size:15px">🔌 小提醒：這三條是從 Servo 的<b>母頭</b>接出來的<b>公公線</b>，也看一下公頭有沒有插緊母頭。</div>
+      <div class="callout warn" style="font-size:15px">⚠️ 如果 Servo 1、Servo 2 同時出現抖動、不轉，或 Arduino 重新啟動，可能是供電不足，請先停止測試並舉手請老師協助。</div>
+      <button class="btn sm" data-more="s2">三條線都正確，但還是不動 ▸</button>
+      <div class="more hidden" id="more-s2"></div>
+    </div>
+
+    <div class="dbg" id="dbg-tcs">
+      <div class="big">TCS3200 顏色感測器沒反應，先檢查：</div>
+      <ol>
+        <li><label><input type="checkbox"> <b>27d</b>：VCC</label></li>
+        <li><label><input type="checkbox"> <b>21d</b>：GND</label></li>
+        <li><label><input type="checkbox"> <b>D2</b>：S0</label></li>
+        <li><label><input type="checkbox"> <b>D3</b>：S1</label></li>
+        <li><label><input type="checkbox"> <b>D4</b>：S2</label></li>
+        <li><label><input type="checkbox"> <b>D5</b>：S3</label></li>
+        <li><label><input type="checkbox"> <b>D6</b>：OUT</label></li>
+      </ol>
+    </div>
+
+    <div class="dbg" id="dbg-led">
+      <div class="big">LED 不亮，檢查：</div>
+      <ol>
+        <li><label><input type="checkbox"> <b>D13／D11／D12</b>：紅 → 30g、綠 → 28g、黃 → 26g</label></li>
+        <li><label><input type="checkbox"> <b>LED 長短腳</b>：LED 長腳分別插在 30j、28i、26h；對應的 Arduino 控制線分別是 D13→30g、D11→28g、D12→26g。三顆 LED 的短腳都插在第 29 排右半邊，分別是 29j、29i、29h。</label></li>
+        <li><label><input type="checkbox"> <b>第 29 排</b>：三顆 LED 短腳都在 29 排右半邊</label></li>
+        <li><label><input type="checkbox"> <b>限流電阻</b>：29g ↔ 21g</label></li>
+        <li><label><input type="checkbox"> <b>21h GND</b>：Arduino 另一個 GND 接 21h</label></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<details class="teacher" id="teacher">
+<summary>📋 完整資料（老師用）<span>線數明細・連通規則・腳位查詢・孔位查詢・完整接線表・核對清單</span></summary>
+<section id="sec-countdetail">
+  <h2>🔢 麵包板線數明細</h2>
+  <div class="card">
+    <div class="callout blue" style="margin-top:0">D10 直接插 Arduino，<b>不算</b>麵包板的線，所以是 12 條，不是 13 條。</div>
+    <div id="countBars"></div>
+    <div class="callout warn" style="font-size:15px"><b>不算進去的：</b>LED 的腳、電阻、TCS3200 的 D2～D6 訊號線、Servo 1 的 D9、Servo 2 的 D10。</div>
   </div>
 </section>
 
@@ -307,73 +378,6 @@ footer{margin-top:24px;text-align:center;color:var(--muted);font-size:14px}
   </div>
 </section>
 
-<!-- 除錯 -->
-<section id="sec-debug">
-  <h2>🛠️ 接線不動？先看這裡</h2>
-  <div class="card">
-    <div class="debug-tabs" id="dbgTabs">
-      <button class="btn s1 active" data-d="s1">Servo 1 不動</button>
-      <button class="btn s2" data-d="s2">Servo 2 不動</button>
-      <button class="btn" data-d="tcs">TCS3200 沒反應</button>
-      <button class="btn" data-d="led">LED 不亮</button>
-    </div>
-
-    <div class="dbg show" id="dbg-s1">
-      <div class="big">Servo 1（第一顆伺服馬達）不動，先檢查：</div>
-      <ol>
-        <li><label><input type="checkbox"> <b>27b</b>：紅線（5V）</label></li>
-        <li><label><input type="checkbox"> <b>21b</b>：棕線（GND）</label></li>
-        <li><label><input type="checkbox"> <b>D9</b>：黃／橘控制線（插 Arduino）</label></li>
-      </ol>
-      <div class="callout blue" style="font-size:15px">🔌 小提醒：這三條是從 Servo 的<b>母頭</b>接出來的<b>公公線</b>，也看一下公頭有沒有插緊母頭。</div>
-      <div class="callout warn" style="font-size:15px">⚠️ 如果 Servo 1、Servo 2 同時出現抖動、不轉，或 Arduino 重新啟動，可能是供電不足，請先停止測試並舉手請老師協助。</div>
-      <button class="btn sm" data-show="s1">在圖上顯示 Servo 1 的線</button>
-      <button class="btn sm" data-more="s1">三條線都正確，但還是不動 ▸</button>
-      <div class="more hidden" id="more-s1"></div>
-    </div>
-
-    <div class="dbg" id="dbg-s2">
-      <div class="big">Servo 2（第二顆伺服馬達）🆕 不動，先檢查：</div>
-      <ol>
-        <li><label><input type="checkbox"> <b>27c</b>：紅線（5V）🆕</label></li>
-        <li><label><input type="checkbox"> <b>21c</b>：棕線（GND）🆕</label></li>
-        <li><label><input type="checkbox"> <b>D10</b>：黃／橘控制線（插 Arduino）🆕</label></li>
-      </ol>
-      <div class="callout blue" style="font-size:15px">🔌 小提醒：這三條是從 Servo 的<b>母頭</b>接出來的<b>公公線</b>，也看一下公頭有沒有插緊母頭。</div>
-      <div class="callout warn" style="font-size:15px">⚠️ 如果 Servo 1、Servo 2 同時出現抖動、不轉，或 Arduino 重新啟動，可能是供電不足，請先停止測試並舉手請老師協助。</div>
-      <button class="btn sm" data-show="s2">在圖上顯示 Servo 2 的線</button>
-      <button class="btn sm" data-more="s2">三條線都正確，但還是不動 ▸</button>
-      <div class="more hidden" id="more-s2"></div>
-    </div>
-
-    <div class="dbg" id="dbg-tcs">
-      <div class="big">TCS3200 顏色感測器沒反應，先檢查：</div>
-      <ol>
-        <li><label><input type="checkbox"> <b>27d</b>：VCC</label></li>
-        <li><label><input type="checkbox"> <b>21d</b>：GND</label></li>
-        <li><label><input type="checkbox"> <b>D2</b>：S0</label></li>
-        <li><label><input type="checkbox"> <b>D3</b>：S1</label></li>
-        <li><label><input type="checkbox"> <b>D4</b>：S2</label></li>
-        <li><label><input type="checkbox"> <b>D5</b>：S3</label></li>
-        <li><label><input type="checkbox"> <b>D6</b>：OUT</label></li>
-      </ol>
-      <button class="btn sm" data-show="tcs">在圖上顯示 TCS3200 的線</button>
-    </div>
-
-    <div class="dbg" id="dbg-led">
-      <div class="big">LED 不亮，檢查：</div>
-      <ol>
-        <li><label><input type="checkbox"> <b>D13／D11／D12</b>：紅 → 30g、綠 → 28g、黃 → 26g</label></li>
-        <li><label><input type="checkbox"> <b>LED 長短腳</b>：LED 長腳分別插在 30j、28i、26h；對應的 Arduino 控制線分別是 D13→30g、D11→28g、D12→26g。三顆 LED 的短腳都插在第 29 排右半邊，分別是 29j、29i、29h。</label></li>
-        <li><label><input type="checkbox"> <b>第 29 排</b>：三顆 LED 短腳都在 29 排右半邊</label></li>
-        <li><label><input type="checkbox"> <b>限流電阻</b>：29g ↔ 21g</label></li>
-        <li><label><input type="checkbox"> <b>21h GND</b>：Arduino 另一個 GND 接 21h</label></li>
-      </ol>
-      <button class="btn sm" data-show="led">在圖上顯示 LED 的線</button>
-    </div>
-  </div>
-</section>
-
 <!-- 最後核對 -->
 <section id="sec-final">
   <h2>✅ 最重要的核對清單</h2>
@@ -394,8 +398,8 @@ footer{margin-top:24px;text-align:center;color:var(--muted);font-size:14px}
     <div id="verify" class="verify"></div>
   </div>
 </section>
+</details>
 
-<footer>Arduino 自動色彩分檢機｜學生接線對照工具（單一 HTML 檔，可離線使用）</footer>
 </div>
 
 <script>
@@ -829,9 +833,7 @@ function ledLis(){
 
 var FILTERS = {
   all:{keys:null, strips:[], html:function(){
-    return '<h3>🔌 全部接線</h3><div class="sub">共 '+WIRES.length+' 條跳線；其中 <b>12 條</b>插在麵包板上。</div>'+
-      '<div class="callout blue">👆 點 Arduino 腳位（例如 <b>D9</b>）或麵包板孔位（例如 <b>27c</b>）看用途。<br>👆 點上方按鈕只看某個元件的線。</div>'+
-      '<div class="callout green"><b>🆕 今天新增：</b>Servo 2 紅 → 27c、棕 → 21c、黃／橘 → D10</div>'; }},
+    return '<h3>👆 怎麼看</h3><div style="font-size:17px">點上面的按鈕，只看一個零件的線。<br>點圖上的<b>孔位</b>或 <b>Arduino 腳位</b>，這裡會告訴你它接什麼。</div>'; }},
   new:{keys:["new"], strips:[], html:function(){
     return '<h3>🆕 今天只需要新增 Servo 2 的 3 條線</h3>'+
       '<ul>'+["s2-red","s2-brn","s2-sig"].map(function(id){ var w=WMAP[id]; var n={"s2-red":"紅線","s2-brn":"棕線","s2-sig":"黃／橘線"}[id];
