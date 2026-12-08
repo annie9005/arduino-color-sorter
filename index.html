@@ -326,6 +326,7 @@ footer{margin-top:24px;text-align:center;color:var(--muted);font-size:14px}
         <li><label><input type="checkbox"> <b>D9</b>：黃／橘控制線（插 Arduino）</label></li>
       </ol>
       <div class="callout blue" style="font-size:15px">🔌 小提醒：這三條是從 Servo 的<b>母頭</b>接出來的<b>公公線</b>，也看一下公頭有沒有插緊母頭。</div>
+      <div class="callout warn" style="font-size:15px">⚠️ 如果 Servo 1、Servo 2 同時出現抖動、不轉，或 Arduino 重新啟動，可能是供電不足，請先停止測試並舉手請老師協助。</div>
       <button class="btn sm" data-show="s1">在圖上顯示 Servo 1 的線</button>
       <button class="btn sm" data-more="s1">三條線都正確，但還是不動 ▸</button>
       <div class="more hidden" id="more-s1"></div>
@@ -339,6 +340,7 @@ footer{margin-top:24px;text-align:center;color:var(--muted);font-size:14px}
         <li><label><input type="checkbox"> <b>D10</b>：黃／橘控制線（插 Arduino）🆕</label></li>
       </ol>
       <div class="callout blue" style="font-size:15px">🔌 小提醒：這三條是從 Servo 的<b>母頭</b>接出來的<b>公公線</b>，也看一下公頭有沒有插緊母頭。</div>
+      <div class="callout warn" style="font-size:15px">⚠️ 如果 Servo 1、Servo 2 同時出現抖動、不轉，或 Arduino 重新啟動，可能是供電不足，請先停止測試並舉手請老師協助。</div>
       <button class="btn sm" data-show="s2">在圖上顯示 Servo 2 的線</button>
       <button class="btn sm" data-more="s2">三條線都正確，但還是不動 ▸</button>
       <div class="more hidden" id="more-s2"></div>
@@ -362,7 +364,7 @@ footer{margin-top:24px;text-align:center;color:var(--muted);font-size:14px}
       <div class="big">LED 不亮，檢查：</div>
       <ol>
         <li><label><input type="checkbox"> <b>D13／D11／D12</b>：紅 → 30g、綠 → 28g、黃 → 26g</label></li>
-        <li><label><input type="checkbox"> <b>LED 長短腳</b>：長腳接 g 排那一側（30j／28i／26h），短腳接第 29 排（29j／29i／29h）</label></li>
+        <li><label><input type="checkbox"> <b>LED 長短腳</b>：LED 長腳分別插在 30j、28i、26h；對應的 Arduino 控制線分別是 D13→30g、D11→28g、D12→26g。三顆 LED 的短腳都插在第 29 排右半邊，分別是 29j、29i、29h。</label></li>
         <li><label><input type="checkbox"> <b>第 29 排</b>：三顆 LED 短腳都在 29 排右半邊</label></li>
         <li><label><input type="checkbox"> <b>限流電阻</b>：29g ↔ 21g</label></li>
         <li><label><input type="checkbox"> <b>21h GND</b>：Arduino 另一個 GND 接 21h</label></li>
