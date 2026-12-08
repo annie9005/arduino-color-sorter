@@ -848,17 +848,31 @@ var FILTERS = {
   led:{keys:["led"], strips:["21-R","29-R"], html:function(){
     return '<h3>三顆 LED</h3><div class="sub">⚠️ 黃色 LED 是用來代表「藍色球」。</div>'+listWires(["d13","d11","d12","gnd2"])+'<ul>'+ledLis()+'</ul>'; }},
   power:{keys:["power"], strips:["27-L","21-L"], html:function(){
-    function rowTbl(bg,bd,title,cells){
-      return '<div style="background:'+bg+';border:2px solid '+bd+';border-radius:12px;padding:8px 10px;margin:6px 0">'+
-        '<b>'+title+'</b><div style="display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px;font-size:16px">'+cells.join("")+'</div></div>';
+    // 把一排畫成「延長線」：a 是電進來的地方，b、c、d 是插在上面的零件
+    function strip(color,light,title,src,cells){
+      var holes=cells.map(function(c,i){
+        var isIn=(i===0), empty=!c[1];
+        return '<div style="flex:1;min-width:0;text-align:center">'+
+          '<div style="height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;'+
+            'background:'+(empty?'#fff':isIn?color:'#fff')+';color:'+(isIn?'#fff':'#111')+';border:3px solid '+(empty?'#cbd5e1':color)+'">'+c[0]+'</div>'+
+          '<div style="font-size:13px;line-height:1.25;margin-top:3px;font-weight:'+(isIn?900:700)+';color:'+(empty?'#94a3b8':'#111')+'">'+(c[1]||'空')+(c[2]?'<br>🆕':'')+'</div></div>';
+      }).join('');
+      return '<div style="background:'+light+';border:2px solid '+color+';border-radius:14px;padding:10px;margin:8px 0">'+
+        '<div style="font-weight:900;font-size:17px;margin-bottom:6px">'+title+'</div>'+
+        '<div style="font-size:14px;margin-bottom:6px">⚡ '+src+'</div>'+
+        '<div style="display:flex;gap:5px;position:relative">'+holes+'</div>'+
+        '<div style="height:6px;background:'+color+';border-radius:3px;margin:6px 2px 0;opacity:.85"></div>'+
+        '<div style="font-size:12.5px;text-align:center;color:#475569;margin-top:2px">↑ 這 5 個孔在麵包板裡面是連在一起的</div></div>';
     }
-    function cell(h,txt,isNew){ return '<span><b>'+h+'</b> '+txt+(isNew?' 🆕':'')+'</span>'; }
     return '<h3>共用 5V／GND</h3>'+
-      '<div class="sub" style="font-size:16px;color:#1f2937">第 27 排 a～e ＝ 大家共用的 <b>5V</b><br>第 21 排 a～e ＝ 大家共用的 <b>GND</b><br>Servo 1、Servo 2、TCS3200 都從這兩排拿電。</div>'+
-      '<div class="callout warn" style="font-size:18px"><b>🔍 全部一起不動？</b><br>Servo 1、Servo 2、TCS3200 <b>全部一起</b>沒反應 → 先檢查 <b style="font-size:21px">27a</b> 和 <b style="font-size:21px">21a</b><br><span style="font-size:15px">這兩條是 Arduino 5V／GND 送電進來的線，鬆了大家都沒電。</span></div>'+
-      rowTbl("#ffebee","#e57373","第 27 排（5V）",[cell("a","Arduino 5V"),cell("b","Servo 1"),cell("c","Servo 2",true),cell("d","TCS")])+
-      rowTbl("#eceff1","#90a4ae","第 21 排（GND）",[cell("a","Arduino GND"),cell("b","Servo 1"),cell("c","Servo 2",true),cell("d","TCS")])+
-      '<div class="callout blue" style="font-size:15px">⚠️ 21h 不在這裡：它在右半邊，是 LED 回路的 GND，和 21a～21d 不相通。</div>'; }}
+      '<div style="font-size:18px;font-weight:800;margin:4px 0 6px">🔌 把這兩排想成兩條「延長線」</div>'+
+      '<div class="sub" style="font-size:15px;color:#334155">Arduino 把電插進延長線，三個零件再從同一條延長線拿電。</div>'+
+      strip("#e53935","#fff5f5","第 27 排 a～e：5V 延長線","Arduino 的 5V 插在 27a，電就流到整排",
+        [["a","Arduino<br>5V"],["b","Servo 1"],["c","Servo 2",1],["d","TCS3200"],["e",""]])+
+      strip("#455a64","#f5f7f8","第 21 排 a～e：GND 延長線","Arduino 的 GND 插在 21a，整排都是 GND",
+        [["a","Arduino<br>GND"],["b","Servo 1"],["c","Servo 2",1],["d","TCS3200"],["e",""]])+
+      '<div class="callout warn" style="font-size:17px">所以 <b style="font-size:20px">27a</b> 或 <b style="font-size:20px">21a</b> 鬆掉<br>→ Servo 1、Servo 2、TCS3200 <b>一起沒電、一起不動</b>。</div>'+
+      '<div class="callout blue" style="font-size:15px">21h 在溝槽的另一邊，<b>不是</b>這條延長線（它是 LED 用的 GND）。</div>'; }}
 };
 
 function applyFilter(f){
